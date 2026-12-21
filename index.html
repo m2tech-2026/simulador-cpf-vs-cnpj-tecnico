@@ -2,9 +2,29 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<title>Simulador PF × CNPJ · 3M CONT · Versão Mobile</title>
+<title>Simulador CPF × CNPJ Técnico | 3M CONT</title>
 <meta name="claude:search" content="Simulador tributário para contadores: compara a renda líquida mensal e a economia de um profissional como pessoa física (carnê-leão e INSS) e com CNPJ no Simples Nacional, com regras de 2026 e 2027 (IBS/CBS). Preencha profissão e faturamento, veja comparativo, ponto de virada e gráfico, e gere relatório e apresentação com a marca do escritório. Também chamado de planejamento tributário PF x Simples.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Descubra em minutos se compensa trabalhar como pessoa física ou abrir um CNPJ no Simples Nacional, com as regras de 2026 e 2027 (IBS/CBS). Simulação gratuita da 3M CONT Contabilidade.">
+<meta name="theme-color" content="#012440">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="3M CONT Contabilidade">
+<meta property="og:title" content="Simulador CPF × CNPJ Técnico | 3M CONT">
+<meta property="og:description" content="Descubra em minutos se compensa trabalhar como pessoa física ou abrir um CNPJ no Simples Nacional, com as regras de 2026 e 2027 (IBS/CBS). Simulação gratuita da 3M CONT Contabilidade.">
+<meta property="og:url" content="https://m2tech-2026.github.io/simulador-cpf-vs-cnpj-tecnico/">
+<meta property="og:image" content="https://m2tech-2026.github.io/simulador-cpf-vs-cnpj-tecnico/og-capa.png">
+<meta property="og:image:secure_url" content="https://m2tech-2026.github.io/simulador-cpf-vs-cnpj-tecnico/og-capa.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="3M CONT: Simulador CPF × CNPJ Técnico, simulação gratuita">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Simulador CPF × CNPJ Técnico | 3M CONT">
+<meta name="twitter:description" content="Descubra em minutos se compensa trabalhar como pessoa física ou abrir um CNPJ no Simples Nacional, com as regras de 2026 e 2027 (IBS/CBS). Simulação gratuita da 3M CONT Contabilidade.">
+<meta name="twitter:image" content="https://m2tech-2026.github.io/simulador-cpf-vs-cnpj-tecnico/og-capa.png">
+<link rel="icon" type="image/png" href="https://m2tech-2026.github.io/simulador-cpf-vs-cnpj-tecnico/favicon.png">
+<link rel="apple-touch-icon" href="https://m2tech-2026.github.io/simulador-cpf-vs-cnpj-tecnico/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:wght@500;600&display=swap" rel="stylesheet">
@@ -41,10 +61,10 @@ button,input,select,textarea{font:inherit;color:inherit}
 .brandrow{display:flex;align-items:center;gap:14px}.logobtn{position:relative;border:2px dashed rgba(255,255,255,.55);background:transparent;border-radius:10px;padding:3px;cursor:pointer;line-height:0}.logobtn img{height:52px;width:auto;border-radius:7px;display:block}.logobtn .logohint{position:absolute;left:50%;bottom:-9px;transform:translateX(-50%);background:#fff;color:#012440;font:600 10px var(--sans);line-height:1;padding:3px 7px;border-radius:99px;white-space:nowrap}.logobtn:hover{border-color:#fff}.logobtn.fixo,.logobtn.fixo:hover{border:0;padding:0;cursor:default}.logobtn:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .intro h2{font-size:26px;line-height:1.2}.intro .lead{color:var(--mute);margin:8px 0 14px}.steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0}@media (max-width:640px){.steps{grid-template-columns:minmax(0,1fr)}}.step{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--soft)}.step b{display:flex;align-items:center;gap:8px;font:600 15px var(--serif)}.step i{font:600 13px var(--sans);font-style:normal;background:var(--accent);color:var(--accent-ink);width:24px;height:24px;border-radius:99px;display:inline-flex;align-items:center;justify-content:center;flex:none}.step p{margin:6px 0 0;color:var(--mute);font-size:14px}.introlist{margin:6px 0;padding-left:18px;color:var(--mute);font-size:14px}
 .top select{border-radius:8px;border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.12);color:#fff;padding:8px;min-height:40px}
-.top select option{color:#14213D}.top .mob{display:inline-block;vertical-align:middle;margin-left:6px;padding:2px 8px;border-radius:999px;background:var(--accent);color:#fff;font:600 11px var(--sans);letter-spacing:.02em}@media (max-width:640px){.top .mob{display:block;width:max-content;margin:4px 0 2px}}
+.top select option{color:#14213D}
 </style>
 <header class="top"><div class="in">
-  <div class="brandrow"><span class="logobtn fixo" id="hLogo"><svg class="logo3m" viewBox="0 0 120 84" role="img" aria-label="3M CONT"><rect width="120" height="84" rx="10" fill="#012440"/><rect x="12" y="10" width="96" height="42" rx="13" fill="#D61534"/><text x="22" y="44" fill="#fff" font-family="Arial Black,Arial,Helvetica,sans-serif" font-weight="900" font-size="32">3M</text><polyline points="80,42 88,33 94,37 101,25" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><polyline points="95,24 102,24 102,31" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><text x="60" y="74" text-anchor="middle" fill="#fff" font-family="Arial,Helvetica,sans-serif" font-size="17" letter-spacing="5">CONT</text></svg></span><div><h1>Simulador PF × CNPJ <span class="mob">Versão Mobile</span></h1><small>Pessoa física ou Simples Nacional: mostre ao cliente quanto ele pode economizar</small></div></div>
+  <div class="brandrow"><span class="logobtn fixo" id="hLogo"><svg class="logo3m" viewBox="0 0 120 84" role="img" aria-label="3M CONT"><rect width="120" height="84" rx="10" fill="#012440"/><rect x="12" y="10" width="96" height="42" rx="13" fill="#D61534"/><text x="22" y="44" fill="#fff" font-family="Arial Black,Arial,Helvetica,sans-serif" font-weight="900" font-size="32">3M</text><polyline points="80,42 88,33 94,37 101,25" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><polyline points="95,24 102,24 102,31" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><text x="60" y="74" text-anchor="middle" fill="#fff" font-family="Arial,Helvetica,sans-serif" font-size="17" letter-spacing="5">CONT</text></svg></span><div><h1>Simulador PF × CNPJ</h1><small>Pessoa física ou Simples Nacional: mostre ao cliente quanto ele pode economizar</small></div></div>
   <div class="bar">
     <select id="clientes" aria-label="Clientes salvos"></select>
     <button class="btn ghost sm" id="bNovo" type="button">Novo</button>
