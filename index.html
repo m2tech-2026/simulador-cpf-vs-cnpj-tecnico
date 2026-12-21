@@ -1,0 +1,908 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Simulador PF × CNPJ · 3M CONT · Versão Mobile</title>
+<meta name="claude:search" content="Simulador tributário para contadores: compara a renda líquida mensal e a economia de um profissional como pessoa física (carnê-leão e INSS) e com CNPJ no Simples Nacional, com regras de 2026 e 2027 (IBS/CBS). Preencha profissão e faturamento, veja comparativo, ponto de virada e gráfico, e gere relatório e apresentação com a marca do escritório. Também chamado de planejamento tributário PF x Simples.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* Direção: mesa de trabalho de contador. Azul-marinho 3M CONT, vermelho só para o que pede ação. Formulário à esquerda, resultado à direita. */
+:root{--bg:#EEF1F6;--card:#FFFFFF;--soft:#F5F7FB;--ink:#14213D;--mute:#5B6579;--line:#D9DFEA;--accent:#D61534;--accent-ink:#FFFFFF;--navy:#012440;--head:#012440;--good:#1B7F4B;--bad:#C41C2B;--pf:#8A94A8;--pj:#012440;--serif:'IBM Plex Serif',Georgia,serif;--sans:'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0E1420;--card:#172033;--soft:#1D2840;--ink:#E8ECF4;--mute:#9AA6BC;--line:#2B3750;--accent:#FF6B5E;--accent-ink:#1A0A08;--navy:#8FB0F0;--head:#012440;--good:#53C98A;--bad:#FF8A80;--pf:#7C879C;--pj:#8FB0F0;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0E1420;--card:#172033;--soft:#1D2840;--ink:#E8ECF4;--mute:#9AA6BC;--line:#2B3750;--accent:#FF6B5E;--accent-ink:#1A0A08;--navy:#8FB0F0;--head:#012440;--good:#53C98A;--bad:#FF8A80;--pf:#7C879C;--pj:#8FB0F0;color-scheme:dark}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--sans);font-variant-numeric:tabular-nums}
+h1,h2,h3{font-family:var(--serif);margin:0;text-wrap:balance}
+button,input,select,textarea{font:inherit;color:inherit}
+</style>
+<style id="docStyle"></style>
+<script>window.addEventListener('error',function(e){try{var d=document.getElementById('errBox');if(!d){d=document.createElement('div');d.id='errBox';d.style.cssText='position:fixed;left:8px;right:8px;bottom:8px;z-index:9999;background:#C41C2B;color:#fff;padding:10px 12px;border-radius:10px;font:13px/1.4 system-ui,sans-serif';(document.body||document.documentElement).appendChild(d);}d.textContent='Algo falhou no simulador: '+(e.message||'erro')+' (linha '+(e.lineno||'?')+'). Envie um print desta mensagem para a 3M CONT.';}catch(x){}});window.addEventListener('load',function(){setTimeout(function(){if(window.__simOK)return;var d=document.createElement('div');d.id='bootBox';d.style.cssText='position:fixed;left:8px;right:8px;bottom:8px;z-index:9999;background:#C41C2B;color:#fff;padding:12px 14px;border-radius:10px;font:14px/1.45 system-ui,sans-serif';d.textContent='O simulador não iniciou nesta tela. Abra o link no navegador do celular (Chrome ou Safari) e envie um print desta mensagem para a 3M CONT.';document.body.appendChild(d);},2500);});</script>
+</head>
+<body>
+<div id="semJs" style="background:#C41C2B;color:#fff;padding:14px 16px;font:16px/1.5 system-ui,-apple-system,sans-serif"><b>Os botões não funcionam nesta tela.</b> Ela é só uma pré-visualização do arquivo e não roda o simulador. No celular, abra pelo link <b>m2tech-2026.github.io/simulador-cpf-vs-cnpj-tecnico</b> (no Safari ou no Chrome). No computador, abra o arquivo no Chrome ou no Edge.</div><script>(function(){var d=document.getElementById('semJs');if(d)d.parentNode.removeChild(d);})();</script>
+<noscript><div style="position:fixed;left:8px;right:8px;bottom:8px;z-index:9999;background:#C41C2B;color:#fff;padding:12px 14px;border-radius:10px;font:14px/1.45 system-ui,sans-serif">Esta tela abriu o simulador sem permitir que ele funcione (JavaScript desligado). Abra o link no navegador do celular (Chrome ou Safari) ou abra o arquivo HTML no navegador.</div></noscript>
+<style>
+.top{background:var(--head);color:#fff;padding:14px 16px}
+.top .in{max-width:1180px;margin:0 auto;display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between}
+.top h1{font-size:20px;font-weight:600;color:#fff}
+.top small{display:block;opacity:.8;font:400 13px var(--sans);margin-top:2px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-left:auto}
+.bar select{min-width:190px;max-width:100%}
+.btn{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:8px 12px;cursor:pointer;font-weight:500;min-height:40px}
+.btn:hover{border-color:var(--navy)}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--accent);outline-offset:1px}
+.btn.pri{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.45)}
+.btn.sm{min-height:34px;padding:5px 10px;font-size:13px}
+.brandrow{display:flex;align-items:center;gap:14px}.logobtn{position:relative;border:2px dashed rgba(255,255,255,.55);background:transparent;border-radius:10px;padding:3px;cursor:pointer;line-height:0}.logobtn img{height:52px;width:auto;border-radius:7px;display:block}.logobtn .logohint{position:absolute;left:50%;bottom:-9px;transform:translateX(-50%);background:#fff;color:#012440;font:600 10px var(--sans);line-height:1;padding:3px 7px;border-radius:99px;white-space:nowrap}.logobtn:hover{border-color:#fff}.logobtn.fixo,.logobtn.fixo:hover{border:0;padding:0;cursor:default}.logobtn:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.intro h2{font-size:26px;line-height:1.2}.intro .lead{color:var(--mute);margin:8px 0 14px}.steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0}@media (max-width:640px){.steps{grid-template-columns:minmax(0,1fr)}}.step{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--soft)}.step b{display:flex;align-items:center;gap:8px;font:600 15px var(--serif)}.step i{font:600 13px var(--sans);font-style:normal;background:var(--accent);color:var(--accent-ink);width:24px;height:24px;border-radius:99px;display:inline-flex;align-items:center;justify-content:center;flex:none}.step p{margin:6px 0 0;color:var(--mute);font-size:14px}.introlist{margin:6px 0;padding-left:18px;color:var(--mute);font-size:14px}
+.top select{border-radius:8px;border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.12);color:#fff;padding:8px;min-height:40px}
+.top select option{color:#14213D}.top .mob{display:inline-block;vertical-align:middle;margin-left:6px;padding:2px 8px;border-radius:999px;background:var(--accent);color:#fff;font:600 11px var(--sans);letter-spacing:.02em}@media (max-width:640px){.top .mob{display:block;width:max-content;margin:4px 0 2px}}
+</style>
+<header class="top"><div class="in">
+  <div class="brandrow"><span class="logobtn fixo" id="hLogo"><svg class="logo3m" viewBox="0 0 120 84" role="img" aria-label="3M CONT"><rect width="120" height="84" rx="10" fill="#012440"/><rect x="12" y="10" width="96" height="42" rx="13" fill="#D61534"/><text x="22" y="44" fill="#fff" font-family="Arial Black,Arial,Helvetica,sans-serif" font-weight="900" font-size="32">3M</text><polyline points="80,42 88,33 94,37 101,25" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><polyline points="95,24 102,24 102,31" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><text x="60" y="74" text-anchor="middle" fill="#fff" font-family="Arial,Helvetica,sans-serif" font-size="17" letter-spacing="5">CONT</text></svg></span><div><h1>Simulador PF × CNPJ <span class="mob">Versão Mobile</span></h1><small>Pessoa física ou Simples Nacional: mostre ao cliente quanto ele pode economizar</small></div></div>
+  <div class="bar">
+    <select id="clientes" aria-label="Clientes salvos"></select>
+    <button class="btn ghost sm" id="bNovo" type="button">Novo</button>
+    <button class="btn ghost sm" id="bSalvar" type="button">Salvar</button>
+    <button class="btn ghost sm" id="bExcluir" type="button">Excluir</button>
+    <button class="btn ghost sm" id="bAjuda" type="button">Como funciona</button>
+    
+  </div>
+</div></header>
+
+<style>
+.wrap{max-width:1180px;margin:0 auto;padding:16px;display:grid;grid-template-columns:minmax(0,370px) minmax(0,1fr);gap:16px;align-items:start}
+@media (max-width:900px){.wrap{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.card+.card{margin-top:12px}
+.eyebrow{font:600 11px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--navy);margin:0 0 10px}
+label{display:block;font-weight:500;margin:10px 0 4px}
+label small{font-weight:400;color:var(--mute)}
+input[type=text],input[type=number],select,textarea{width:100%;border:1px solid var(--line);background:var(--soft);border-radius:8px;padding:9px 10px;min-height:40px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.chk{display:flex;gap:8px;align-items:flex-start;font-weight:400;margin:10px 0 0}
+.chk input{margin-top:4px;width:18px;height:18px;flex:none}
+.hint{color:var(--mute);font-size:13px;margin:4px 0 0}
+details summary{cursor:pointer;font-weight:600;color:var(--navy);padding:4px 0}
+.hide{display:none!important}
+</style>
+<main class="wrap">
+<section id="form" aria-label="Dados do cliente">
+  <div class="card">
+    <p class="eyebrow">Cliente</p>
+    <label for="i_nome">Nome <small>(aparece no relatório e nos slides)</small></label>
+    <input type="text" id="i_nome" value="Cliente Exemplo" autocomplete="off">
+    <label for="i_prof">Profissão ou atividade <small>(sugere o Anexo do Simples e a redução do IBS/CBS)</small></label>
+    <select id="i_prof"><optgroup label="Saúde"><option value="psico" selected>Psicologia, psicanálise, terapia ocupacional</option><option value="med">Medicina</option><option value="odonto">Odontologia</option><option value="fisio">Fisioterapia</option><option value="enf">Enfermagem</option><option value="nutri">Nutrição, fonoaudiologia, acupuntura</option><option value="vet">Medicina veterinária</option></optgroup><optgroup label="Advocacia"><option value="adv">Advocacia</option></optgroup><optgroup label="Prestadores de serviços"><option value="cont">Contabilidade</option><option value="eng">Engenharia e agronomia</option><option value="arq">Arquitetura e urbanismo</option><option value="cons">Consultoria, gestão e administração</option><option value="ti">Tecnologia e software</option><option value="mkt">Publicidade, marketing e design</option><option value="pt">Personal trainer e educação física</option><option value="imob">Corretagem de imóveis e de seguros</option><option value="aulas">Aulas, cursos livres e instrutores</option><option value="serv3">Outros serviços do Anexo III (instalação, manutenção)</option><option value="geral">Serviços em geral (Anexo V)</option></optgroup><optgroup label="Outro"><option value="custom">Personalizado (escolho o Anexo)</option></optgroup></select>
+    <p class="hint" id="profNota"></p>
+    <div id="customBox" class="hide">
+      <div class="row2">
+        <div><label for="i_anexo">Anexo do Simples</label><select id="i_anexo"><option value="III">Anexo III</option><option value="IV">Anexo IV (CPP fora do DAS)</option><option value="V">Anexo V</option></select></div>
+        <div><label class="chk" for="i_fatorr"><input type="checkbox" id="i_fatorr"> Sujeita ao fator R (III ou V)</label></div>
+      </div>
+    </div>
+    <label for="i_rotulo">Como aparece no relatório <small>(opcional)</small></label>
+    <input type="text" id="i_rotulo" value="Psicologia" autocomplete="off">
+  </div>
+  <div class="card">
+    <p class="eyebrow">Cenário</p>
+    <label for="i_ano">Ano da simulação</label>
+    <select id="i_ano"><option value="2027">2027 (CBS 10,4% + IBS 0,1%)</option><option value="2026">2026 (ano-teste, sem custo efetivo)</option><option value="custom">Alíquota total personalizada</option></select>
+    <div id="ibsBox" class="hide"><label for="i_ibs">Alíquota total IBS + CBS (%)</label><input type="number" id="i_ibs" value="10.5" step="0.1" min="0" max="35" inputmode="decimal"></div>
+    <label for="i_red">Redução do IBS/CBS <small>(sugestão pela profissão: confira antes de usar)</small></label>
+    <select id="i_red"><option value="0">Sem redução (paga 100% da alíquota)</option><option value="0.3">Redução de 30% (profissões intelectuais, art. 127)</option><option value="0.6">Redução de 60% (serviços de saúde, art. 128)</option></select>
+  </div>
+  <div class="card">
+    <p class="eyebrow">Receita e custos (por mês)</p>
+    <label for="i_fat">Faturamento mensal (R$)</label>
+    <input type="number" id="i_fat" value="18000" step="100" min="0" inputmode="decimal">
+    <label for="i_desp">Despesas do negócio (R$) <small>aluguel, material, sistemas</small></label>
+    <input type="number" id="i_desp" value="2000" step="50" min="0" inputmode="decimal">
+    <label class="chk" for="i_livro"><input type="checkbox" id="i_livro" checked> Despesas dedutíveis no livro-caixa (pessoa física)</label>
+    <div class="row2">
+      <div><label for="i_dep">Dependentes</label><input type="number" id="i_dep" value="0" min="0" step="1" inputmode="numeric"></div>
+      <div><label for="i_iss">ISS do autônomo (R$) <small>PF</small></label><input type="number" id="i_iss" value="0" min="0" step="10" inputmode="decimal"></div>
+    </div>
+    <label for="i_inss">INSS do autônomo (pessoa física)</label>
+    <select id="i_inss"><option value="normal">Plano normal: 20% até o teto</option><option value="simpl">Simplificado: 11% do salário mínimo</option></select>
+  </div>
+  <div class="card">
+    <p class="eyebrow">CNPJ no Simples</p>
+    <label for="i_plmodo">Pró-labore</label>
+    <select id="i_plmodo"><option value="auto">Automático: escolhe o que gera mais economia</option><option value="min">Salário mínimo</option><option value="manual">Valor definido por mim</option></select>
+    <div id="plBox" class="hide"><label for="i_plmanual">Pró-labore (R$/mês)</label><input type="number" id="i_plmanual" value="5040" min="0" step="50" inputmode="decimal"></div>
+    <div class="row2">
+      <div><label for="i_contab">Honorário mensal (R$)</label><input type="number" id="i_contab" value="600" min="0" step="10" inputmode="decimal"></div>
+      <div><label for="i_taxas">Taxas PJ (R$/ano)</label><input type="number" id="i_taxas" value="1400" min="0" step="50" inputmode="decimal"></div>
+    </div>
+    <label for="i_abertura">Custo de abertura (R$, uma vez)</label>
+    <input type="number" id="i_abertura" value="1500" min="0" step="50" inputmode="decimal">
+    <label class="chk" for="i_13"><input type="checkbox" id="i_13" checked> Embutir o 13º honorário (mensal × 13 ÷ 12)</label>
+    <p class="hint" id="h13"></p>
+    <label class="chk" for="i_div"><input type="checkbox" id="i_div" checked> Aplicar retenção de 10% se os lucros passarem de R$ 50 mil por mês</label>
+    <details style="margin-top:12px"><summary>Parâmetros legais (2026)</summary>
+      <div class="row2"><div><label for="p_salmin">Salário mínimo</label><input type="number" id="p_salmin" value="1621" step="0.01" inputmode="decimal"></div><div><label for="p_teto">Teto do INSS</label><input type="number" id="p_teto" value="8475.55" step="0.01" inputmode="decimal"></div></div>
+      <p class="hint">A tabela do IR e do INSS de 2026 vale também para 2027 até que seja atualizada. Ajuste aqui quando mudar.</p>
+    </details>
+  </div>
+</section>
+
+<section id="out" aria-live="polite"></section>
+</main>
+
+<style>
+.hero{border-left:6px solid var(--navy)}
+.hero.pf{border-left-color:var(--pf)}
+.hero h2{font-size:22px;line-height:1.25}
+.hero p{margin:6px 0 0;color:var(--mute)}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+@media (max-width:640px){.cols{grid-template-columns:minmax(0,1fr)}}
+.opt{border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--card);position:relative}
+.opt.best{border:2px solid var(--navy)}
+.badge{position:absolute;top:-10px;right:12px;background:var(--navy);color:var(--card);font:600 11px var(--sans);border-radius:99px;padding:3px 10px}
+.opt h3{font-size:16px}
+.opt .sub{color:var(--mute);font-size:13px;margin:2px 0 8px}
+.big{font:600 28px var(--serif);color:var(--ink)}
+.big small{font:400 13px var(--sans);color:var(--mute)}
+.kv{display:flex;justify-content:space-between;gap:10px;font-size:14px;padding:4px 0;border-bottom:1px dashed var(--line)}
+.kv.neg span:last-child{color:var(--bad)}
+.kv.tot{font-weight:600;border-bottom:0;border-top:2px solid var(--navy);margin-top:4px;padding-top:6px}
+.tw{overflow-x:auto}
+table.t{width:100%;border-collapse:collapse;font-size:14px;min-width:460px}
+table.t th{font:600 11px var(--sans);letter-spacing:.05em;text-transform:uppercase;color:var(--mute);text-align:right;padding:6px 8px;border-bottom:1px solid var(--line)}
+table.t td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:right}
+table.t th:first-child,table.t td:first-child{text-align:left}
+table.t tr.tot td{font-weight:600;border-top:2px solid var(--navy)}
+table.t small{color:var(--mute)}
+.good{color:var(--good)}.bad{color:var(--bad)}
+.note{color:var(--mute);font-size:13px;margin:10px 0 0}
+.chart svg{width:100%;height:auto;display:block}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+.alerts{margin:0;padding-left:18px;color:var(--mute);font-size:14px}
+.alerts li{margin:4px 0}
+.alerts li.warn{color:var(--ink)}
+.alerts li.warn::marker{color:var(--accent)}
+#out .fontes{margin:0;padding-left:18px;color:var(--mute);font-size:14px}#out .fontes li{margin:4px 0}#out .fontes a{color:var(--navy);font-weight:600}
+.foot{color:var(--mute);font-size:12px;padding:8px 16px 90px;max-width:1180px;margin:0 auto}
+.stick{display:none}
+@media (max-width:900px){.stick{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--head);color:#fff;padding:10px 16px;justify-content:space-between;align-items:center;gap:10px;font-size:14px}.stick button{background:#fff;color:#14213D;border:0;border-radius:8px;padding:8px 12px;font-weight:600;min-height:38px}}
+.ov{position:fixed;inset:0;z-index:50;background:rgba(10,16,28,.72);display:flex;align-items:flex-start;justify-content:center;overflow:auto;padding:16px}
+.ov .panel{background:var(--card);border-radius:12px;width:100%;max-width:900px;padding:16px;margin:auto}
+.ov .tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.ov .tools .sp{flex:1}
+.toast{position:fixed;left:50%;bottom:76px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 14px;border-radius:8px;z-index:90;font-size:14px;max-width:90%}
+.logoPrev{max-height:48px;max-width:200px;display:block;margin:6px 0;background:#fff;border:1px solid var(--line);padding:4px;border-radius:6px}
+.colors{display:flex;gap:12px}
+.colors input{height:40px;padding:2px}
+.logobtn svg.logo3m{height:56px;width:auto;display:block;border-radius:9px;box-shadow:0 0 0 1px rgba(255,255,255,.28)}
+select option,select optgroup{color:#14213D;background:#fff}
+.selwrap{position:relative}.selhit{position:absolute;inset:0;width:100%;height:100%;opacity:0;border:0;padding:0;margin:0;cursor:pointer;background:transparent}
+.bar .selwrap{min-width:190px;max-width:100%}
+.selwrap::after{content:"";position:absolute;right:14px;top:50%;width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-70%) rotate(45deg);pointer-events:none;opacity:.7}
+.selwrap select{appearance:none;-webkit-appearance:none;padding-right:34px}
+.sheet{position:fixed;inset:0;z-index:80;display:flex;align-items:flex-end;justify-content:center}
+.sheet .sh-bg{position:absolute;inset:0;background:rgba(10,16,28,.6)}
+.sheet .sh-box{position:relative;background:var(--card);color:var(--ink);width:100%;max-width:560px;max-height:82vh;display:flex;flex-direction:column;border-radius:18px 18px 0 0;box-shadow:0 -8px 30px rgba(0,0,0,.3);padding-bottom:env(safe-area-inset-bottom)}
+.sheet .sh-hd{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px;border-bottom:1px solid var(--line)}
+.sheet .sh-hd b{font:600 17px var(--serif)}
+.sheet .sh-x{border:0;background:var(--soft);color:var(--ink);width:40px;height:40px;border-radius:20px;font-size:22px;line-height:1;cursor:pointer}
+.sheet .sh-list{overflow:auto;padding:6px 10px 14px;-webkit-overflow-scrolling:touch}
+.sheet .sh-g{font:600 12px var(--sans);color:var(--mute);margin:14px 6px 4px;text-transform:uppercase;letter-spacing:.04em}
+.sheet .sh-o{display:block;width:100%;text-align:left;border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:10px;padding:12px 14px;margin:6px 0;min-height:48px;font:16px/1.3 var(--sans);cursor:pointer}
+.sheet .sh-o.on{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);font-weight:600}
+.rot{display:none}
+/* ===== Celular (v4): campos e botões grandes, tudo em uma coluna, relatório e slides em tela cheia ===== */
+@media (max-width:640px){
+  body{font-size:16px}
+  input[type=text],input[type=number],select,textarea{font-size:16px;min-height:48px;padding:10px 12px}
+  label{margin:12px 0 5px}
+  .chk{font-size:15px;align-items:center;min-height:44px}.chk input{width:24px;height:24px;margin-top:0}
+  .top{padding:10px 12px}.top .in{gap:10px}.top h1{font-size:18px}.top small{font-size:12px}
+  .logobtn img,.logobtn svg.logo3m{height:50px}
+  .bar{margin-left:0;width:100%;gap:6px}.bar select,.bar .selwrap{flex:1 1 100%;min-width:0}.bar .btn{flex:1 1 auto;min-height:44px;padding:6px 8px;white-space:nowrap;font-size:14px}
+  .wrap{padding:10px;gap:10px}.card{padding:14px;border-radius:14px}.card+.card{margin-top:10px}
+  .hero{border-left-width:5px}.hero h2{font-size:19px}.big{font-size:26px}
+  .cols{gap:16px}.opt{padding:16px 14px}.kv{font-size:15px;padding:6px 0}
+  table.t{min-width:0;font-size:12px;letter-spacing:-.01em}table.t th,table.t td{padding:7px 3px}table.t td+td{white-space:nowrap}table.t th{font-size:9.5px;letter-spacing:.02em}.card .tw{margin:0 -6px}table.t small{display:block;font-size:11px}
+  .acts .btn{flex:1 1 100%;min-height:50px;font-size:16px}
+  .note,.alerts{font-size:14px}
+  .stick{padding:10px 12px calc(10px + env(safe-area-inset-bottom));font-size:15px}.stick button{min-height:44px;padding:8px 14px;white-space:nowrap;flex:none}
+  .ov{padding:0}.ov .panel{border-radius:0;min-height:100%;padding:0 10px 16px}
+  .ov .tools{position:sticky;top:0;z-index:4;background:var(--card);padding:10px 0;margin:0 0 8px;border-bottom:1px solid var(--line);gap:6px}
+  .ov .tools strong{flex:1 1 100%;font-size:16px}.ov .tools .sp{display:none}.ov .tools .btn{flex:1 1 calc(50% - 6px);min-height:44px}
+  .doc{padding:18px 14px;font-size:14px}.doc h1,.doc .kick+h1{font-size:21px}.doc .band div{flex:1 1 100%;border-left:0;border-top:1px solid rgba(255,255,255,.18)}.doc .band b{font-size:20px}
+  .doc .kpi div{flex:1 1 100%}.doc table{font-size:12px}.doc th,.doc td{padding:6px 4px}.doc .brandbar .logo{max-height:38px}
+  .intro h2{font-size:22px}
+}
+@media (max-width:640px) and (orientation:portrait){.rot{display:block;margin:0 0 8px;padding:8px 10px;border-radius:8px;background:var(--soft);color:var(--ink);font-size:14px}}
+@media (max-width:380px){.row2{grid-template-columns:minmax(0,1fr)}}
+/* Celular deitado: slide ocupa a tela, sem textos de ajuda */
+@media (max-height:500px) and (orientation:landscape){
+  .ov{padding:0}.ov .panel{border-radius:0;padding:6px 10px;max-width:none}.ov .hint,.ov .rot{display:none}
+  .ov .tools{margin-bottom:6px}.ov .tools .btn{min-height:36px}
+  .ov .deck{max-width:calc((100vh - 64px) * 16 / 9);margin:0 auto}
+}
+</style>
+<div class="foot">Simulador PF × CNPJ · 3M CONT. Estimativa informativa, não substitui a análise do contador responsável.</div>
+<div class="stick" id="stick"><span id="stickTxt"></span><button type="button" id="stickGo">Ver resultado</button></div>
+<div id="ovHost"></div>
+<div id="toastHost"></div>
+
+<script>
+/* ===== MOTOR DE CÁLCULO (puro, sem DOM) ===== */
+/* Fontes: Lei 15.270/2025 (IRPF 2026 e lucros), LC 123/2006 Anexos III-V, LC 214/2025 e Res. Senado 61/2026 (CBS), tabela INSS 2026. */
+var PARAMS_PADRAO = {
+  salMin: 1621.00,
+  tetoINSS: 8475.55,
+  descSimpl: 607.20,
+  depDed: 189.59,
+  irTab: [[2428.80, 0, 0], [2826.65, 0.075, 182.16], [3751.05, 0.15, 394.16], [4664.68, 0.225, 675.49], [1e15, 0.275, 908.73]],
+  redLim1: 5000, redLim2: 7350, redMax: 312.89, redA: 978.62, redB: 0.133145,
+  divLimite: 50000, divAliq: 0.10,
+  inssPL: 0.11, inssAut: 0.20, inssSimpl: 0.11, cppAliq: 0.20,
+  fatorRMin: 0.28
+};
+var ANEXOS = {
+  III: [[180000, 0.06, 0], [360000, 0.112, 9360], [720000, 0.135, 17640], [1800000, 0.16, 35640], [3600000, 0.21, 125640], [4800000, 0.33, 648000]],
+  IV:  [[180000, 0.045, 0], [360000, 0.09, 8100], [720000, 0.102, 12420], [1800000, 0.14, 39780], [3600000, 0.22, 183780], [4800000, 0.33, 828000]],
+  V:   [[180000, 0.155, 0], [360000, 0.18, 4500], [720000, 0.195, 9900], [1800000, 0.205, 17100], [3600000, 0.23, 62100], [4800000, 0.305, 540000]]
+};
+
+function r2(x) { return Math.round((x + Number.EPSILON) * 100) / 100; }
+
+function irMensal(base, p) {
+  if (base <= 0) return 0;
+  for (var i = 0; i < p.irTab.length; i++) {
+    if (base <= p.irTab[i][0]) return Math.max(0, base * p.irTab[i][1] - p.irTab[i][2]);
+  }
+  return 0;
+}
+
+/* Redução mensal da Lei 15.270/2025 (art. 3º-A da Lei 9.250/95) */
+function reducaoIR(rend, imposto, p) {
+  var red = 0;
+  if (rend <= p.redLim1) red = p.redMax;
+  else if (rend <= p.redLim2) red = p.redA - p.redB * rend;
+  return Math.max(0, Math.min(red, imposto));
+}
+
+/* IR mensal sobre rendimento 'rend' com a base já calculada */
+function irFinal(base, rend, p) {
+  var imp = irMensal(base, p);
+  var red = reducaoIR(rend, imp, p);
+  return { imposto: imp, reducao: red, devido: Math.max(0, imp - red) };
+}
+
+function aliqEfetiva(anexo, rbt12) {
+  var t = ANEXOS[anexo];
+  var rb = Math.max(rbt12, 1);
+  var f = t[t.length - 1];
+  for (var i = 0; i < t.length; i++) { if (rb <= t[i][0]) { f = t[i]; break; } }
+  var ef = (rb * f[1] - f[2]) / rb;
+  return { efetiva: ef, nominal: f[1], pd: f[2], faixa: t.indexOf(f) + 1, foraLimite: rbt12 > 4800000 };
+}
+
+function taxaIBS(inp) { return Math.max(0, (inp.ibsTotal || 0) * (1 - (inp.reducao || 0))); }
+
+/* ---------- Pessoa física (autônomo, carnê-leão) ---------- */
+function calcPF(inp, p, fat) {
+  var rate = taxaIBS(inp);
+  var ibs = rate > 0 ? fat * rate / (1 + rate) : 0; /* preço cobrado já inclui o imposto */
+  var recLiq = fat - ibs;
+  var inss;
+  if (inp.inssPlano === 'simpl') inss = p.inssSimpl * p.salMin;
+  else inss = p.inssAut * Math.min(Math.max(recLiq, p.salMin), p.tetoINSS);
+  var desp = inp.desp || 0, iss = inp.issPF || 0, dep = (inp.dep || 0) * p.depDed;
+  var legais = (inp.livroCaixa ? desp + iss : 0) + inss + dep;
+  var baseLegal = recLiq - legais, baseSimpl = recLiq - p.descSimpl;
+  var base = Math.max(0, Math.min(baseLegal, baseSimpl));
+  var ir = irFinal(base, recLiq, p);
+  var liquido = fat - desp - iss - ibs - inss - ir.devido;
+  return { fat: fat, ibs: ibs, rate: rate, recLiq: recLiq, inss: inss, iss: iss, desp: desp, base: base,
+           usouSimplificado: baseSimpl < baseLegal, impostoTabela: ir.imposto, reducao: ir.reducao, ir: ir.devido,
+           tributos: ibs + inss + iss + ir.devido, liquido: liquido };
+}
+
+/* ---------- Pessoa jurídica no Simples ---------- */
+function pjCom(inp, p, fat, pl, anexo) {
+  var rbt12 = fat * 12;
+  var ae = aliqEfetiva(anexo, rbt12);
+  var das = fat * ae.efetiva;
+  var inssPL = p.inssPL * Math.min(pl, p.tetoINSS);
+  var dep = (inp.dep || 0) * p.depDed;
+  var baseLegal = pl - inssPL - dep, baseSimpl = pl - p.descSimpl;
+  var base = Math.max(0, Math.min(baseLegal, baseSimpl));
+  var ir = irFinal(base, pl, p);
+  var cpp = anexo === 'IV' ? p.cppAliq * pl : 0;
+  var contabHon = inp.contab || 0;            /* honorário mensal, já com o 13º distribuído (× 13 ÷ 12) quando marcado */
+  var taxasMes = (inp.taxasAno || 0) / 12;    /* taxas anuais da empresa distribuídas por mês */
+  var contab = contabHon + taxasMes;
+  var desp = inp.desp || 0;
+  var distrib = Math.max(0, fat - desp - das - pl - cpp - contab);
+  var retDiv = (inp.retDiv && distrib > p.divLimite) ? p.divAliq * distrib : 0;
+  var liquido = fat - desp - das - inssPL - ir.devido - cpp - contab - retDiv;
+  return { fat: fat, anexo: anexo, aliqEfetiva: ae.efetiva, aliqNominal: ae.nominal, faixa: ae.faixa, foraLimite: ae.foraLimite,
+           das: das, pl: pl, fatorR: fat > 0 ? pl / fat : 0, inssPL: inssPL, base: base, usouSimplificado: baseSimpl < baseLegal,
+           impostoTabela: ir.imposto, reducao: ir.reducao, ir: ir.devido, cpp: cpp, contab: contab, contabHon: contabHon, taxasMes: taxasMes, desp: desp,
+           distrib: distrib, retDiv: retDiv, tributos: das + inssPL + ir.devido + cpp + retDiv, liquido: liquido };
+}
+
+function calcPJ(inp, p, fat) {
+  var minPL = p.salMin;
+  var anexoPorFator = function (pl) { return (pl / fat) >= p.fatorRMin - 1e-9 ? 'III' : 'V'; };
+  var manual = Math.max(minPL, inp.plManual || 0);
+  var res;
+  if (inp.fatorR) {
+    if (inp.plModo === 'manual') res = pjCom(inp, p, fat, manual, anexoPorFator(manual));
+    else if (inp.plModo === 'min') res = pjCom(inp, p, fat, minPL, anexoPorFator(minPL));
+    else {
+      var a = pjCom(inp, p, fat, minPL, anexoPorFator(minPL));
+      var plR = Math.max(minPL, p.fatorRMin * fat);
+      var b = pjCom(inp, p, fat, plR, anexoPorFator(plR));
+      res = b.liquido > a.liquido ? b : a;
+      res.alternativa = (res === b) ? a : b;
+    }
+  } else {
+    var pl = inp.plModo === 'manual' ? manual : minPL;
+    res = pjCom(inp, p, fat, pl, inp.anexo);
+  }
+  return res;
+}
+
+function simular(inp, p, fatOverride) {
+  var fat = fatOverride != null ? fatOverride : inp.fat;
+  var pf = calcPF(inp, p, fat), pj = calcPJ(inp, p, fat);
+  var ganhoMes = pj.liquido - pf.liquido;
+  var custoFora = pj.contab;
+  return { fat: fat, pf: pf, pj: pj, ganhoMes: ganhoMes, ganhoAno: ganhoMes * 12,
+           difTributosMes: pf.tributos - pj.tributos,
+           paybackMeses: ganhoMes > 0 ? (inp.abertura || 0) / ganhoMes : null,
+           custoFora: custoFora };
+}
+
+function pontoVirada(inp, p) {
+  var ant = null;
+  for (var f = 3000; f <= 120000; f += 250) {
+    var s = simular(inp, p, f);
+    var d = s.ganhoMes;
+    if (d > 0) {
+      if (ant === null) return { sempre: true, valor: f };
+      /* interpola entre o ponto anterior e este */
+      var t = ant.d / (ant.d - d);
+      return { sempre: false, valor: ant.f + (f - ant.f) * t };
+    }
+    ant = { f: f, d: d };
+  }
+  return null;
+}
+
+function serie(inp, p, xmin, xmax, n) {
+  var out = [];
+  for (var i = 0; i <= n; i++) {
+    var f = xmin + (xmax - xmin) * i / n;
+    var s = simular(inp, p, f);
+    out.push({ f: f, pf: s.pf.liquido, pj: s.pj.liquido });
+  }
+  return out;
+}
+
+if (typeof module !== 'undefined') module.exports = { PARAMS_PADRAO: PARAMS_PADRAO, ANEXOS: ANEXOS, irMensal: irMensal, reducaoIR: reducaoIR,
+  aliqEfetiva: aliqEfetiva, calcPF: calcPF, calcPJ: calcPJ, simular: simular, pontoVirada: pontoVirada, serie: serie, r2: r2 };
+
+</script>
+<script>
+(function(){
+'use strict';
+var $ = function(id){ return document.getElementById(id); };
+function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+var nf = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
+var nf0 = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 });
+function fmt(n){ return nf.format(Math.round(n * 100) / 100); }
+function fmt0(n){ return nf0.format(Math.round(n)); }
+function pct(x, d){ return (x * 100).toLocaleString('pt-BR', { minimumFractionDigits: d == null ? 1 : d, maximumFractionDigits: d == null ? 1 : d }) + '%'; }
+function toast(t){ var h = $('toastHost'); h.innerHTML = '<div class="toast">' + esc(t) + '</div>'; setTimeout(function(){ h.innerHTML = ''; }, 3200); }
+function lsGet(k, d){ try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }
+function lsSet(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } }
+
+/* ---------- Profissões ---------- */
+var PROF = [
+ { id: 'psico', g: 'Saúde', n: 'Psicologia, psicanálise, terapia ocupacional', anexo: 'III', fr: true, red: 0.6, nota: 'Anexo III com fator R (LC 123, art. 18, §5º-B, XXI e §5º-M). IBS/CBS: serviços de saúde, 60% de redução (LC 214, arts. 128 e 130).' },
+ { id: 'med', g: 'Saúde', n: 'Medicina', anexo: 'III', fr: true, red: 0.6, nota: 'Anexo III com fator R (LC 123, art. 18, §5º-B, XIX e §5º-M). IBS/CBS: serviços de saúde, 60% de redução.' },
+ { id: 'odonto', g: 'Saúde', n: 'Odontologia', anexo: 'III', fr: true, red: 0.6, nota: 'Anexo III com fator R (LC 123, art. 18, §5º-B, XX e §5º-M). IBS/CBS: serviços de saúde, 60% de redução.' },
+ { id: 'fisio', g: 'Saúde', n: 'Fisioterapia', anexo: 'III', fr: true, red: 0.6, nota: 'Anexo III com fator R (LC 123, art. 18, §5º-B, XVI e §5º-M). IBS/CBS: serviços de saúde, 60% de redução.' },
+ { id: 'enf', g: 'Saúde', n: 'Enfermagem', anexo: 'III', fr: true, red: 0.6, nota: 'Anexo III com fator R (LC 123, art. 18, §5º-B, XIX e §5º-M). IBS/CBS: serviços de saúde, 60% de redução.' },
+ { id: 'nutri', g: 'Saúde', n: 'Nutrição, fonoaudiologia, acupuntura', anexo: 'III', fr: true, red: 0.6, nota: 'Anexo III com fator R (LC 123, art. 18, §5º-B, XXI e §5º-M). IBS/CBS: confirme se o serviço consta do Anexo III da LC 214.' },
+ { id: 'vet', g: 'Saúde', n: 'Medicina veterinária', anexo: 'V', fr: true, red: 0.3, nota: 'Anexo V com fator R (art. 18, §5º-I). IBS/CBS: profissão intelectual com conselho, 30% de redução (LC 214, art. 127).' },
+ { id: 'adv', g: 'Advocacia', n: 'Advocacia', anexo: 'IV', fr: false, red: 0.3, nota: 'Anexo IV (art. 18, §5º-C): sem fator R e com INSS patronal (CPP) fora do DAS. IBS/CBS: 30% de redução (LC 214, art. 127).' },
+ { id: 'cont', g: 'Prestadores de serviços', n: 'Contabilidade', anexo: 'III', fr: false, red: 0.3, nota: 'Anexo III sem fator R. IBS/CBS: contabilistas têm 30% de redução (LC 214, art. 127).' },
+ { id: 'eng', g: 'Prestadores de serviços', n: 'Engenharia e agronomia', anexo: 'V', fr: true, red: 0.3, nota: 'Anexo V com fator R (art. 18, §5º-I). IBS/CBS: 30% de redução (LC 214, art. 127).' },
+ { id: 'arq', g: 'Prestadores de serviços', n: 'Arquitetura e urbanismo', anexo: 'III', fr: true, red: 0.3, nota: 'Anexo III com fator R (art. 18, §5º-B, XVIII e §5º-M). IBS/CBS: 30% de redução (LC 214, art. 127).' },
+ { id: 'cons', g: 'Prestadores de serviços', n: 'Consultoria, gestão e administração', anexo: 'V', fr: true, red: 0, nota: 'Anexo V com fator R (art. 18, §5º-I). IBS/CBS sem redução por padrão; administradores com conselho podem ter 30%.' },
+ { id: 'ti', g: 'Prestadores de serviços', n: 'Tecnologia e software', anexo: 'V', fr: true, red: 0, nota: 'Anexo V com fator R (art. 18, §5º-I). IBS/CBS sem redução.' },
+ { id: 'mkt', g: 'Prestadores de serviços', n: 'Publicidade, marketing e design', anexo: 'V', fr: true, red: 0, nota: 'Anexo V com fator R (art. 18, §5º-I). IBS/CBS sem redução.' },
+ { id: 'pt', g: 'Prestadores de serviços', n: 'Personal trainer e educação física', anexo: 'III', fr: true, red: 0.3, nota: 'CNAE 9313-1/00: Anexo III com fator R, caindo para o Anexo V se o fator R ficar abaixo de 28% (art. 18, §5º-M; as fontes divergem, confirme pelo CNAE). IBS/CBS: profissionais de educação física constam do rol de 30% de redução (LC 214, art. 127), para serviços ligados à habilitação.' },
+ { id: 'imob', g: 'Prestadores de serviços', n: 'Corretagem de imóveis e de seguros', anexo: 'III', fr: false, red: 0, nota: 'Corretagem de imóveis de terceiros e de seguros: Anexo III, sem fator R (art. 18, §5º-B). IBS/CBS sem redução por padrão.' },
+ { id: 'aulas', g: 'Prestadores de serviços', n: 'Aulas, cursos livres e instrutores', anexo: 'III', fr: false, red: 0, nota: 'Escolas de idiomas e cursos livres: Anexo III (art. 18, §5º-B). IBS/CBS sem redução por padrão: confirme se o serviço se enquadra na redução de 60% da educação (LC 214, art. 129).' },
+ { id: 'serv3', g: 'Prestadores de serviços', n: 'Outros serviços do Anexo III (instalação, manutenção)', anexo: 'III', fr: false, red: 0, nota: 'Serviços relacionados no art. 18, §5º-B, sem fator R. IBS/CBS sem redução.' },
+ { id: 'geral', g: 'Prestadores de serviços', n: 'Serviços em geral (Anexo V)', anexo: 'V', fr: true, red: 0, nota: 'Serviços em geral tratados pelo Anexo V com fator R, que cai para o Anexo III se a folha chegar a 28% da receita. Confirme pelo CNAE: muitos serviços não listados ficam no Anexo III. IBS/CBS sem redução.' },
+ { id: 'custom', g: 'Outro', n: 'Personalizado (escolho o Anexo)', anexo: 'III', fr: false, red: 0, nota: 'Escolha o Anexo, o fator R e a redução do IBS/CBS manualmente.' }
+];
+function profById(id){ for (var i = 0; i < PROF.length; i++) if (PROF[i].id === id) return PROF[i]; return PROF[0]; }
+
+/* ---------- Marca ---------- */
+/* ===== LOGO PADRÃO (3M CONT) =====
+   Para trocar o logo no código, substitua o texto entre aspas abaixo por outro data URL de imagem.
+   Na tela, o usuário troca pelo botão 'Marca do escritório' > Logo. */
+var DEFAULT_LOGO = 'data:image/jpeg;base64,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';
+var MARCA_PADRAO = { nome: '3M CONT Contabilidade', site: '', contato: 'WhatsApp (32) 99113-9263', responsavel: '', cargo: 'Contabilidade consultiva', frase: 'Contabilidade consultiva: o imposto certo para o seu momento.', diferenciais: 'Planejamento tributário antes da abertura do CNPJ\nLegalização completa da empresa\nAcompanhamento contábil mensal com consultoria\nAtendimento direto pelo WhatsApp', cor1: '#012440', cor2: '#D61534', logo: DEFAULT_LOGO };
+var brand = Object.assign({}, MARCA_PADRAO); /* versão 3M CONT: marca fixa, não muda pelo navegador */
+function hex(c, d){ return /^#[0-9a-fA-F]{6}$/.test(c || '') ? c : d; }
+
+/* ---------- Formulário ---------- */
+var FIELDS = ['i_nome','i_prof','i_rotulo','i_ano','i_ibs','i_red','i_fat','i_desp','i_livro','i_dep','i_iss','i_plmodo','i_plmanual','i_contab','i_13','i_taxas','i_abertura','i_inss','i_div','i_anexo','i_fatorr','p_salmin','p_teto'];
+var DEFAULTS = {};
+function num(id){ var v = parseFloat($(id).value); return isFinite(v) ? v : 0; }
+function collect(){ var o = {}; FIELDS.forEach(function(id){ var e = $(id); o[id] = e.type === 'checkbox' ? e.checked : e.value; }); return o; }
+function apply(o){ FIELDS.forEach(function(id){ if (!(id in o)) return; var e = $(id); if (e.type === 'checkbox') e.checked = !!o[id]; else e.value = o[id]; }); syncVis(); }
+function syncVis(){
+  $('customBox').classList.toggle('hide', $('i_prof').value !== 'custom');
+  $('ibsBox').classList.toggle('hide', $('i_ano').value !== 'custom');
+  $('plBox').classList.toggle('hide', $('i_plmodo').value !== 'manual');
+  $('profNota').textContent = profById($('i_prof').value).nota;
+  var cb = num('i_contab'); $('h13').textContent = $('i_13').checked ? 'Custo considerado: ' + fmt(cb * 13 / 12) + ' por mês (' + fmt(cb * 13) + ' por ano, com o 13º).' : 'Sem 13º: ' + fmt(cb) + ' por mês.';
+}
+function readInputs(){
+  var pr = profById($('i_prof').value);
+  var custom = pr.id === 'custom';
+  var ano = $('i_ano').value;
+  var ibsTotal = ano === '2026' ? 0 : (ano === '2027' ? 0.105 : num('i_ibs') / 100);
+  var p = Object.assign({}, PARAMS_PADRAO, { salMin: num('p_salmin') || PARAMS_PADRAO.salMin, tetoINSS: num('p_teto') || PARAMS_PADRAO.tetoINSS });
+  var inp = {
+    nome: $('i_nome').value.trim(), rotulo: $('i_rotulo').value.trim() || pr.n, ano: ano,
+    fat: num('i_fat'), desp: num('i_desp'), livroCaixa: $('i_livro').checked, dep: Math.max(0, Math.floor(num('i_dep'))), issPF: num('i_iss'),
+    plModo: $('i_plmodo').value, plManual: num('i_plmanual'), contab: num('i_contab') * ($('i_13').checked ? 13 / 12 : 1), contabBase: num('i_contab'), contab13: $('i_13').checked, taxasAno: num('i_taxas'), abertura: num('i_abertura'),
+    inssPlano: $('i_inss').value, retDiv: $('i_div').checked, ibsTotal: ibsTotal, reducao: parseFloat($('i_red').value) || 0,
+    anexo: custom ? $('i_anexo').value : pr.anexo, fatorR: custom ? ($('i_anexo').value !== 'IV' && $('i_fatorr').checked) : pr.fr, profNome: pr.n
+  };
+  return { inp: inp, p: p };
+}
+
+/* ---------- Textos e blocos ---------- */
+function meses(x){ var m = Math.max(1, Math.ceil(x - 1e-9)); return m === 1 ? '1 mês' : m + ' meses'; }
+function headline(c){
+  var s = c.sim, g = s.ganhoMes, pv = c.pv;
+  if (g >= 1) return { tipo: 'pj', t: 'Abrindo o CNPJ no Simples Nacional, a economia é de ' + fmt(g) + ' por mês.',
+    s: 'São ' + fmt(s.ganhoAno) + ' de economia por ano.' + (c.inp.abertura > 0 && s.paybackMeses != null ? ' O custo de abertura se paga em ' + meses(s.paybackMeses) + '.' : '') };
+  if (g <= -1) return { tipo: 'pf', t: 'Neste cenário, continuar como pessoa física é mais econômico: ' + fmt(-g) + ' de economia por mês.',
+    s: pv && !pv.sempre ? 'O CNPJ passa a compensar a partir de cerca de ' + fmt0(pv.valor) + ' de faturamento mensal.' : 'Com esse perfil, o CNPJ não compensa até R$ 120 mil de faturamento mensal.' };
+  return { tipo: 'pf', t: 'Pessoa física e CNPJ ficam praticamente empatados neste cenário.', s: 'A diferença é menor que R$ 1 por mês.' };
+}
+function anexoTxt(pj){ return 'Anexo ' + pj.anexo + ' · alíquota efetiva ' + pct(pj.aliqEfetiva, 2); }
+function kv(l, v, neg){ return '<div class="kv' + (neg ? ' neg' : '') + '"><span>' + l + '</span><span>' + v + '</span></div>'; }
+/* Linhas do demonstrativo mensal, usadas igual na tela, no relatório (PDF) e na apresentação: [rótulo, valor, desconto?] */
+function contabRotulo(inp){ return 'Contabilidade' + (inp.contab13 && inp.contabBase > 0 ? ' <small>(' + fmt(inp.contabBase) + ' + 13º ÷ 12)</small>' : ''); }
+function linhasPF(c){
+  var pf = c.sim.pf, L = [['Faturamento', pf.fat, 0], ['Despesas do negócio', pf.desp, 1]];
+  if (pf.iss > 0) L.push(['ISS do autônomo', pf.iss, 1]);
+  L.push(['IBS/CBS (' + pct(pf.rate, 1) + ')', pf.ibs, 1], ['INSS autônomo', pf.inss, 1], ['IR carnê-leão', pf.ir, 1]);
+  return L;
+}
+/* limpo = true: relatório e slides para o cliente, só o valor, sem a explicação do 13º e das taxas */
+function linhasPJ(c, limpo){
+  var pj = c.sim.pj, inp = c.inp, L = [['Faturamento', pj.fat, 0], ['Despesas do negócio', pj.desp, 1],
+    ['DAS (IBS/CBS e ISS já dentro)', pj.das, 1], ['INSS do pró-labore (' + fmt(pj.pl) + ')', pj.inssPL, 1], ['IR retido no pró-labore', pj.ir, 1]];
+  if (pj.cpp > 0) L.push(['INSS patronal (CPP)', pj.cpp, 1]);
+  L.push([limpo ? 'Contabilidade' : contabRotulo(inp), pj.contabHon, 1]);
+  if (pj.taxasMes > 0) L.push(['Taxas da empresa' + (limpo ? '' : ' <small>(' + fmt(inp.taxasAno) + '/ano ÷ 12)</small>'), pj.taxasMes, 1]);
+  if (pj.retDiv > 0) L.push(['IR de 10% sobre lucros', pj.retDiv, 1]);
+  return L;
+}
+function linhasKV(L, liq){ return L.map(function(r){ return kv(r[0], (r[2] ? '−' : '') + fmt(r[1]), r[2]); }).join('') + '<div class="kv tot"><span>Renda líquida</span><span>' + fmt(liq) + '</span></div>'; }
+function linhasTR(L, liq){ return L.map(function(r){ return '<tr><td>' + r[0] + '</td><td' + (r[2] ? ' class="bad"' : '') + '>' + (r[2] ? '−' : '') + fmt(r[1]) + '</td></tr>'; }).join('') + '<tr class="tot"><td>Renda líquida</td><td>' + fmt(liq) + '</td></tr>'; }
+function cardsHTML(c){
+  var pf = c.sim.pf, pj = c.sim.pj, inp = c.inp, best = c.sim.ganhoMes > 0 ? 'pj' : 'pf';
+  var pfRows = linhasKV(linhasPF(c), pf.liquido);
+  var pjRows = linhasKV(linhasPJ(c), pj.liquido);
+  var alt = pj.alternativa ? '<p class="note">Alternativa testada: Anexo ' + pj.alternativa.anexo + ' com pró-labore de ' + fmt(pj.alternativa.pl) + ' deixaria ' + fmt(pj.alternativa.liquido) + '.</p>' : '';
+  return '<div class="cols">' +
+    '<div class="opt' + (best === 'pf' ? ' best' : '') + '">' + (best === 'pf' ? '<span class="badge">mais econômico</span>' : '') +
+    '<h3>Pessoa física</h3><div class="sub">carnê-leão + INSS autônomo</div><div class="big">' + fmt(pf.liquido) + ' <small>/mês</small></div><div class="sub">' + fmt(pf.liquido * 12) + '/ano · impostos: ' + fmt(pf.tributos) + ' (' + pct(pf.tributos / pf.fat) + ' do faturamento)</div>' + pfRows + '</div>' +
+    '<div class="opt' + (best === 'pj' ? ' best' : '') + '">' + (best === 'pj' ? '<span class="badge">mais econômico</span>' : '') +
+    '<h3>Simples Nacional</h3><div class="sub">' + anexoTxt(pj) + (inp.fatorR ? ' · fator R ' + pct(pj.fatorR, 1) : '') + '</div><div class="big">' + fmt(pj.liquido) + ' <small>/mês</small></div><div class="sub">' + fmt(pj.liquido * 12) + '/ano · impostos: ' + fmt(pj.tributos) + ' (' + pct(pj.tributos / pj.fat) + ' do faturamento)</div>' + pjRows + alt + '</div></div>';
+}
+function tableRows(c, cls){
+  var pf = c.sim.pf, pj = c.sim.pj, o = '';
+  function row(l, a, b, d){ o += '<tr><td>' + l + '</td><td>' + a + '</td><td>' + b + '</td><td class="' + (d < 0 ? 'good' : (d > 0 ? 'bad' : '')) + '">' + (d === null ? '' : (d > 0 ? '+' : '−') + fmt(Math.abs(d))) + '</td></tr>'; }
+  row('IBS/CBS <small>imposto sobre o serviço</small>', fmt(pf.ibs), '<small>dentro do DAS</small>', null);
+  row('DAS do Simples <small>IRPJ, CSLL, PIS/Cofins, ISS, CBS' + (pj.anexo === 'IV' ? '' : ', CPP') + '</small>', '—', fmt(pj.das), pj.das);
+  if (pf.iss > 0) row('ISS do autônomo', fmt(pf.iss), '<small>dentro do DAS</small>', null);
+  row('INSS <small>autônomo × pró-labore' + (pj.cpp > 0 ? ' + CPP' : '') + '</small>', fmt(pf.inss), fmt(pj.inssPL + pj.cpp), (pj.inssPL + pj.cpp) - pf.inss);
+  row('Imposto de renda <small>carnê-leão × IRRF do pró-labore</small>', fmt(pf.ir), fmt(pj.ir), pj.ir - pf.ir);
+  if (pj.retDiv > 0) row('IR sobre lucros acima de R$ 50 mil', '—', fmt(pj.retDiv), pj.retDiv);
+  o = o.replace(/<td class="">/g, '<td>');
+  var totPF = pf.tributos, totPJ = pj.tributos;
+  o += '<tr class="tot"><td>Total de tributos por mês</td><td>' + fmt(totPF) + '</td><td>' + fmt(totPJ) + '</td><td class="' + (totPJ - totPF < 0 ? 'good' : 'bad') + '">' + (totPJ - totPF > 0 ? '+' : '−') + fmt(Math.abs(totPJ - totPF)) + '</td></tr>';
+  o += '<tr><td>Em % do faturamento</td><td>' + pct(totPF / pf.fat) + '</td><td>' + pct(totPJ / pj.fat) + '</td><td></td></tr>';
+  o += '<tr><td>Total de tributos por ano</td><td>' + fmt(totPF * 12) + '</td><td>' + fmt(totPJ * 12) + '</td><td class="' + (totPJ - totPF < 0 ? 'good' : 'bad') + '">' + (totPJ - totPF > 0 ? '+' : '−') + fmt(Math.abs(totPJ - totPF) * 12) + '</td></tr>';
+  return o;
+}
+function tableHTML(c, cls){
+  var pj = c.sim.pj;
+  var dif = c.sim.difTributosMes;
+  return '<h3 style="font-size:17px;margin-bottom:8px">Em tributos, o ' + (dif >= 0 ? 'CNPJ paga ' + fmt(dif) + ' a menos' : 'CNPJ paga ' + fmt(-dif) + ' a mais') + ' por mês (' + fmt(Math.abs(dif) * 12) + ' por ano)</h3>' +
+    '<div class="tw"><table class="t ' + (cls || '') + '"><thead><tr><th>Tributo</th><th>Pessoa física</th><th>Simples (CNPJ)</th><th>No CNPJ paga</th></tr></thead><tbody>' + tableRows(c) + '</tbody></table></div>' +
+    '<p class="note">Fora dos tributos, o CNPJ custa ' + fmt(pj.contab) + ' por mês: ' + fmt(pj.contabHon) + ' de contabilidade' + (c.inp.contab13 ? ' (com o 13º distribuído)' : '') + ' e ' + fmt(pj.taxasMes) + ' de taxas da empresa. Descontando isso, no Simples o líquido fica ' + fmt(Math.abs(c.sim.ganhoMes)) + (c.sim.ganhoMes >= 0 ? ' à frente.' : ' atrás da pessoa física.') + '</p>';
+}
+function niceStep(v){ var e = Math.pow(10, Math.floor(Math.log10(v))); var m = v / e; return (m <= 1 ? 1 : m <= 2 ? 2 : m <= 5 ? 5 : 10) * e; }
+function kfmt(v){ if (v < 0) return '−' + kfmt(-v); return v >= 1000 ? (Math.round(v / 100) / 10).toLocaleString('pt-BR') + ' mil' : String(Math.round(v)); }
+function chartSVG(c, col){
+  var W = 640, H = 310, L = 56, R = 26, T = 30, B = 34;
+  var pv = c.pv, fat = c.sim.fat;
+  var hi = Math.max(30000, fat * 2.2, pv && !pv.sempre ? pv.valor * 1.8 : 0);
+  var xmin = 2000, xmax = Math.ceil(hi / 5000) * 5000;
+  var data = serie(c.inp, c.p, xmin, xmax, 60);
+  var ymax = 0, ymin = 0;
+  data.forEach(function(d){ ymax = Math.max(ymax, d.pf, d.pj); ymin = Math.min(ymin, d.pf, d.pj); });
+  var step = niceStep(Math.max(ymax - ymin, 1000) / 4);
+  var yT = step * Math.ceil(ymax / step), yB = ymin < 0 ? -step * Math.ceil(-ymin / step) : 0;
+  var sx = function(x){ return L + (x - xmin) / (xmax - xmin) * (W - L - R); };
+  var sy = function(y){ return T + (yT - y) / (yT - yB) * (H - T - B); };
+  var g = '', i, t;
+  for (t = yB; t <= yT + 1e-6; t += step) g += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + sy(t).toFixed(1) + '" y2="' + sy(t).toFixed(1) + '" style="stroke:' + col.grid + '" stroke-width="1"/><text x="' + (L - 6) + '" y="' + (sy(t) + 4).toFixed(1) + '" text-anchor="end" font-size="11" style="fill:' + col.text + '">' + kfmt(t) + '</text>';
+  var xs = xmax <= 40000 ? 5000 : 10000;
+  for (t = 0; t <= xmax; t += xs) if (t >= xmin) g += '<text x="' + sx(t).toFixed(1) + '" y="' + (H - B + 16) + '" text-anchor="middle" font-size="11" style="fill:' + col.text + '">' + kfmt(t) + '</text>';
+  var path = function(k){ return data.map(function(d, j){ return (j ? 'L' : 'M') + sx(d.f).toFixed(1) + ' ' + sy(d[k]).toFixed(1); }).join(''); };
+  g += '<path d="' + path('pf') + '" fill="none" style="stroke:' + col.pf + '" stroke-width="2.5" stroke-linejoin="round"/>';
+  g += '<path d="' + path('pj') + '" fill="none" style="stroke:' + col.pj + '" stroke-width="2.5" stroke-linejoin="round"/>';
+  if (fat >= xmin && fat <= xmax) g += '<line x1="' + sx(fat).toFixed(1) + '" x2="' + sx(fat).toFixed(1) + '" y1="' + T + '" y2="' + (H - B) + '" style="stroke:' + col.text + '" stroke-dasharray="4 4" stroke-width="1"/><text x="' + (sx(fat) + 5).toFixed(1) + '" y="' + (T + 11) + '" font-size="11" style="fill:' + col.text + '">hoje</text>';
+  if (pv && !pv.sempre && pv.valor >= xmin && pv.valor <= xmax) {
+    var yv = simular(c.inp, c.p, pv.valor).pj.liquido;
+    g += '<circle cx="' + sx(pv.valor).toFixed(1) + '" cy="' + sy(yv).toFixed(1) + '" r="5" style="fill:' + col.acc + '"/><text x="' + (sx(pv.valor) + 8).toFixed(1) + '" y="' + (sy(yv) + 16).toFixed(1) + '" font-size="11" font-weight="600" style="fill:' + col.acc + '">virada ~' + kfmt(pv.valor) + '</text>';
+  }
+  g += '<text x="' + (W / 2) + '" y="' + (H - 2) + '" text-anchor="middle" font-size="11" style="fill:' + col.text + '">faturamento mensal (R$)</text>';
+  g += '<rect x="' + L + '" y="4" width="14" height="4" rx="2" style="fill:' + col.pf + '"/><text x="' + (L + 20) + '" y="10" font-size="11" style="fill:' + col.text + '">Pessoa física (carnê-leão)</text><rect x="' + (L + 175) + '" y="4" width="14" height="4" rx="2" style="fill:' + col.pj + '"/><text x="' + (L + 195) + '" y="10" font-size="11" style="fill:' + col.text + '">Simples Nacional</text>';
+  return '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Renda líquida conforme o faturamento: pessoa física e Simples Nacional">' + g + '</svg>';
+}
+function pontoTxt(c){
+  var pv = c.pv;
+  if (!pv) return 'Com esse perfil, o CNPJ no Simples não supera a pessoa física até R$ 120 mil de faturamento mensal.';
+  if (pv.sempre) return 'Com esse perfil, o CNPJ já gera economia desde R$ 3 mil de faturamento mensal.';
+  return 'Ponto de virada: a partir de cerca de ' + fmt0(pv.valor) + ' de faturamento mensal, o CNPJ passa a gerar economia (com as mesmas despesas).';
+}
+/* Fontes oficiais (conferidas em dezembro de 2026) */
+var FONTES = [
+  { t: 'Lei 15.270/2025', d: 'isenção do IR até R$ 5.000 por mês, redução gradual até R$ 7.350 e regras para lucros e dividendos', u: 'https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2025/lei/L15270.htm' },
+  { t: 'Lei Complementar 123/2006', d: 'Simples Nacional: Anexos III, IV e V, fator R de 28% (art. 18)', u: 'https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp123.htm' },
+  { t: 'Lei Complementar 214/2025', d: 'IBS e CBS: redução de 30% (profissões intelectuais, art. 127) e de 60% (saúde, arts. 128 e 130)', u: 'https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm' },
+  { t: 'Resolução do Senado 61/2026', d: 'CBS de 2027: referência de 10,5%, cobrada a 10,4%, mais IBS de 0,1%', u: 'https://fenacon.org.br/noticias/senado-aprova-aliquota-de-105-da-cbs-para-2027/' },
+  { t: 'Portaria Interministerial MPS/MF 13/2026', d: 'salário mínimo de R$ 1.621,00 e teto do INSS de R$ 8.475,55', u: 'https://www.normaslegais.com.br/legislacao/portaria-interministerial-mps-mf-13-2026.htm' },
+  { t: 'Lei 8.212/1991', d: 'INSS do contribuinte individual: 20%, ou 11% no plano simplificado (art. 21)', u: 'https://www.planalto.gov.br/ccivil_03/leis/l8212cons.htm' },
+  { t: 'Lei 9.249/1995', d: 'isenção dos lucros distribuídos (art. 10) e presunção de lucro (art. 15)', u: 'https://www.planalto.gov.br/ccivil_03/leis/l9249.htm' }
+];
+function fontesHTML(){ return '<ul class="fontes">' + FONTES.map(function(f){ return '<li><a href="' + f.u + '" target="_blank" rel="noopener">' + esc(f.t) + '</a>: ' + esc(f.d) + '.</li>'; }).join('') + '</ul>'; }
+var BASE_LEGAL = ['Lei 15.270/2025: redução do IRPF mensal (até R$ 5.000, transição até R$ 7.350) e retenção de 10% sobre lucros acima de R$ 50 mil por mês.','Tabela progressiva mensal do IRPF e desconto simplificado de R$ 607,20, conforme orientação da Receita Federal para 2026.','LC 123/2006, art. 18 e Anexos III, IV e V: alíquotas, parcelas a deduzir, fator R de 28% e §§ 5º-B, 5º-C, 5º-I e 5º-M.','LC 214/2025, arts. 127, 128 e 130: redução de 30% (profissões intelectuais) e de 60% (serviços de saúde) do IBS e da CBS.','Resolução do Senado 61/2026: alíquota de referência da CBS de 10,5% em 2027, sendo CBS de 10,4% e IBS de 0,1%.','Portaria Interministerial MPS/MF 13/2026: salário mínimo de R$ 1.621,00 e teto do INSS de R$ 8.475,55 para 2026.'];
+function premissas(c){
+  var inp = c.inp, p = c.p, sim = c.sim, pj = sim.pj, out = [];
+  var ano = inp.ano === '2026' ? 'Em 2026, a CBS e o IBS são alíquotas-teste compensadas com PIS/Cofins, sem custo efetivo para o contribuinte.' : (inp.ano === '2027' ? 'Em 2027 a CBS é cobrada a 10,4% e o IBS a 0,1%, somando 10,5% (alíquota de referência fixada pela Resolução do Senado 61/2026).' : 'Alíquota total de IBS e CBS definida manualmente: ' + pct(inp.ibsTotal, 2) + '.');
+  out.push(ano + (inp.ibsTotal > 0 ? ' Redução considerada para a profissão: ' + pct(inp.reducao, 0) + ' (' + pct(taxaIBS(inp), 2) + ' efetivos). A redução depende do enquadramento do serviço na LC 214/2025: confirme antes de usar.' : ''));
+  if (inp.ibsTotal > 0) out.push('Na pessoa física, o valor cobrado do cliente já inclui o IBS/CBS, e créditos sobre despesas não foram considerados. No Simples, a CBS e o IBS já estão dentro do DAS.');
+  out.push('Pessoa física: IR mensal pela tabela progressiva de 2026, com a redução da Lei 15.270/2025 (isenção até R$ 5.000 e desconto gradual até R$ 7.350). Foi usado o melhor entre o desconto simplificado de R$ 607,20 e as deduções legais' + (inp.livroCaixa ? ' (INSS, livro-caixa e dependentes)' : ' (INSS e dependentes)') + '. INSS ' + (inp.inssPlano === 'simpl' ? 'de 11% sobre o salário mínimo' : 'de 20% sobre o rendimento, limitado ao teto de ' + fmt(p.tetoINSS)) + '.');
+  out.push('Simples Nacional: Anexo ' + pj.anexo + (inp.fatorR ? ' (fator R ' + pct(pj.fatorR, 1) + ', considerando como folha apenas o pró-labore)' : '') + ', alíquota efetiva ' + pct(pj.aliqEfetiva, 2) + ' sobre receita de 12 meses igual a 12 vezes o faturamento informado. Pró-labore de ' + fmt(pj.pl) + ', com INSS de 11% e IRRF pela mesma tabela.' + (pj.cpp > 0 ? ' No Anexo IV a CPP de 20% sobre o pró-labore é paga fora do DAS (RAT e terceiros não foram incluídos).' : ''));
+  out.push('Lucros distribuídos considerados isentos, o que exige escrituração contábil completa: sem ela, a isenção fica limitada ao lucro presumido (art. 15 da Lei 9.249/1995, 32% da receita para serviços em geral, descontados os tributos do Simples). A Lei 15.270/2025 prevê retenção de 10% quando o mesmo CNPJ paga mais de R$ 50 mil por mês de lucros a uma pessoa física; a Receita entende que isso alcança o Simples, e há discussão jurídica sobre a LC 123, art. 14.');
+  out.push('Empresa em regime estável: a receita dos últimos 12 meses (RBT12) foi tomada como 12 vezes o faturamento mensal. No primeiro ano de atividade o RBT12 é proporcionalizado pela Receita, e o DAS dos primeiros meses pode diferir.');
+  out.push('No Simples, o IBS/CBS vai dentro do DAS e a redução de 30% ou 60% não altera a alíquota do anexo. Quem apura IBS/CBS pelo regime regular (Simples híbrido) tem cálculo diferente, não simulado aqui.');
+  out.push('Não considerados: funcionários, Simples híbrido (IBS/CBS pelo regime regular), IRPF mínimo para renda anual acima de R$ 600 mil, ISS fixo municipal (a não ser que informado), parcelamentos e outras particularidades do cliente.');
+  out.push('Valores de salário mínimo, teto do INSS e tabela do IR de 2026 foram mantidos para 2027 até nova atualização.');
+  var warn = [];
+  if (pj.foraLimite) warn.push('Receita anual acima de R$ 4,8 milhões: acima do limite do Simples Nacional.');
+  else if (inp.fat * 12 > 3600000) warn.push('Receita anual acima de R$ 3,6 milhões: ISS e ICMS passam a ser recolhidos fora do DAS e o cálculo é aproximado.');
+  if (inp.fat * 12 > 600000) warn.push('Renda anual acima de R$ 600 mil: avalie o IRPF mínimo (Lei 15.270/2025), que esta simulação não calcula.');
+  if (pj.retDiv > 0) warn.push('Lucros acima de R$ 50 mil no mês: foi aplicada a retenção de 10% sobre o total distribuído.');
+  if (inp.plModo === 'manual' && inp.plManual < p.salMin) warn.push('O pró-labore informado está abaixo do salário mínimo; foi usado ' + fmt(p.salMin) + '.');
+  if (sim.pf.ir === 0 && sim.pf.impostoTabela > 0) warn.push('Na pessoa física, a redução da Lei 15.270 zerou o IR mensal.');
+  return { itens: out, avisos: warn };
+}
+
+/* ---------- Render ---------- */
+var CTX = null;
+function applyHeaderLogo(){ /* 3M CONT: logo fixo em SVG no HTML */ }
+function render(){
+  syncVis(); applyHeaderLogo();
+  var r = readInputs(), inp = r.inp, p = r.p;
+  var out = $('out');
+  if (!(inp.fat > 0)) { out.innerHTML = '<div class="card"><h2 style="font-size:20px">Informe o faturamento mensal</h2><p class="hint">Preencha o faturamento do cliente para ver o comparativo.</p></div>'; CTX = null; $('stickTxt').textContent = ''; return; }
+  var sim = simular(inp, p), pv = pontoVirada(inp, p);
+  var c = { inp: inp, p: p, sim: sim, pv: pv, brand: brand };
+  CTX = c;
+  var h = headline(c), pr = premissas(c);
+  var col = { pf: 'var(--pf)', pj: 'var(--pj)', grid: 'var(--line)', text: 'var(--mute)', acc: 'var(--accent)' };
+  out.innerHTML =
+    '<div class="card hero ' + h.tipo + '"><p class="eyebrow">Resultado</p><h2>' + esc(h.t) + '</h2><p>' + esc(h.s) + '</p>' + cardsHTML(c) +
+    '<div class="acts" style="margin-top:14px"><button class="btn pri" id="bRel" type="button">Relatório para o cliente</button><button class="btn" id="bSlides" type="button">Apresentação</button></div></div>' +
+    '<div class="card">' + tableHTML(c) + '</div>' +
+    '<div class="card chart"><p class="eyebrow">Ponto de virada</p><h3 style="font-size:17px;margin-bottom:8px">Renda líquida conforme o faturamento</h3>' + chartSVG(c, col) + '<p class="note">' + esc(pontoTxt(c)) + '</p></div>' +
+    '<div class="card"><p class="eyebrow">Premissas e alertas</p><ul class="alerts">' + pr.avisos.map(function(a){ return '<li class="warn">' + esc(a) + '</li>'; }).join('') + pr.itens.map(function(a){ return '<li>' + esc(a) + '</li>'; }).join('') + '</ul></div>';
+  $('bRel').onclick = function(){ openReport(); };
+  $('bSlides').onclick = function(){ openSlides(); };
+  $('stickTxt').textContent = sim.ganhoMes >= 1 ? 'Economia com CNPJ: ' + fmt0(sim.ganhoMes) + '/mês' : (sim.ganhoMes <= -1 ? 'Economia na PF: ' + fmt0(-sim.ganhoMes) + '/mês' : 'Empate entre PF e CNPJ');
+}
+
+/* ---------- Documentos (relatório e slides) ---------- */
+var DOC_CSS = ".doc{--b1:#012440;--b2:#D61534;background:#fff;color:#1c2430;font:14px/1.55 'IBM Plex Sans',Arial,sans-serif;padding:34px 38px;max-width:820px;margin:0 auto;border-radius:6px;font-variant-numeric:tabular-nums}" +
+".doc{position:relative}.doc .wm{position:absolute;left:0;right:0;top:0;bottom:0;display:flex;align-items:center;justify-content:center;pointer-events:none;z-index:3}.doc .wm img{width:62%;max-width:480px;opacity:.09;-webkit-print-color-adjust:exact;print-color-adjust:exact}" +
+".doc *{box-sizing:border-box}.doc h1{font:600 24px/1.2 'IBM Plex Serif',Georgia,serif;color:var(--b1);margin:18px 0 4px}" +
+".doc .meta{color:#5b6579;font-size:13px;margin-bottom:14px}.doc h2{font:600 15px 'IBM Plex Sans',Arial,sans-serif;color:var(--b1);margin:22px 0 8px;text-transform:none}" +
+".doc .brandbar{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:3px solid var(--b2);padding-bottom:10px}" +
+".doc .logo{max-height:46px;max-width:190px}.doc .logo-txt{font:600 18px 'IBM Plex Serif',Georgia,serif;color:var(--b1)}.doc .site{font-size:12px;color:#5b6579;text-align:right}" +
+".doc table{width:100%;border-collapse:collapse;font-size:13px;margin:8px 0}.doc th,.doc td{padding:6px 8px;border-bottom:1px solid #e3e7ef;text-align:right}" +
+".doc th:first-child,.doc td:first-child{text-align:left}.doc th{font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:#5b6579}.doc td small{color:#6b7488}" +
+".doc .tot td{font-weight:600;border-top:2px solid var(--b1)}.doc .good{color:#1b7f4b}.doc .bad{color:#b3261e}" +
+".doc .kpi{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}.doc .kpi div{flex:1 1 140px;border:1px solid #d9dfea;border-radius:8px;padding:10px 12px;font-size:12px;color:#5b6579}" +
+".doc .kpi b{display:block;font:600 19px 'IBM Plex Serif',Georgia,serif;color:var(--b1);margin-bottom:2px}" +
+".doc .sign{margin-top:26px;padding-top:12px;border-top:1px solid #d9dfea;font-size:13px}.doc .foot{margin-top:16px;font-size:11px;color:#6b7488;padding:0}" +
+".doc ul{margin:6px 0 6px 18px;padding:0}.doc li{margin:3px 0}.doc svg{width:100%;height:auto;display:block}.doc p{margin:6px 0}" +
+".doc [contenteditable]:focus,.doc:focus{outline:2px solid var(--b2);outline-offset:3px}" +
+".doc table.dem{max-width:520px}.doc .chartblk{break-inside:avoid;page-break-inside:avoid}.doc .chartblk svg{margin-top:6px}" +
+".doc .kick{margin:18px 0 0;font:600 11px 'IBM Plex Sans',Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--b2)}.doc .kick+h1{margin-top:4px;font-size:26px}" +
+".doc .band{display:flex;flex-wrap:wrap;gap:0;background:var(--b1);color:#fff;border-radius:10px;margin:6px 0 8px;overflow:hidden;-webkit-print-color-adjust:exact;print-color-adjust:exact}" +
+".doc .band div{flex:1 1 160px;padding:14px 18px;border-left:1px solid rgba(255,255,255,.18)}.doc .band div:first-child{border-left:0;background:var(--b2)}" +
+".doc .band span{display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;opacity:.85}.doc .band b{display:block;font:600 22px 'IBM Plex Serif',Georgia,serif;margin-top:2px}" +
+".doc .band.neutro div:first-child{background:rgba(255,255,255,.08)}" +
+".doc h2{display:flex;align-items:center;gap:9px;padding-bottom:5px;border-bottom:1px solid #e3e7ef}.doc h2 .n{flex:none;width:22px;height:22px;border-radius:99px;background:var(--b1);color:#fff;font:600 12px 'IBM Plex Sans',Arial,sans-serif;display:inline-flex;align-items:center;justify-content:center;-webkit-print-color-adjust:exact;print-color-adjust:exact}" +
+".doc .kpi div.best{border:2px solid var(--b1)}.doc .kpi b.good{color:#1b7f4b}" +
+".doc table.dem tbody tr:nth-child(even) td,.doc table.dados tbody tr:nth-child(even) td{background:#f6f8fb;-webkit-print-color-adjust:exact;print-color-adjust:exact}" +
+".doc .fontes{font-size:12px;color:#3d4657}.doc .fontes a{color:var(--b1);font-weight:600}.doc .mini{font-size:12px;color:#6b7488}.doc .fontesblk{break-inside:avoid}";
+var SLIDE_CSS = ".deck{--b1:#012440;--b2:#D61534;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;border-radius:8px;font-family:'IBM Plex Sans',Arial,sans-serif;font-variant-numeric:tabular-nums}" +
+".deck .slide{-webkit-print-color-adjust:exact;print-color-adjust:exact;flex:0 0 100%;min-width:0;scroll-snap-align:start;aspect-ratio:16/9;container-type:inline-size;background:#fff;color:#1c2430;position:relative;overflow:hidden}" +
+".deck .sl{position:absolute;inset:0;padding:5.5cqw 6cqw 4cqw;display:flex;flex-direction:column;font-size:1.7cqw;line-height:1.45}" +
+".deck .dark{background:var(--b1);color:#fff}.deck .sl h2{font:600 3.6cqw/1.15 'IBM Plex Serif',Georgia,serif;margin:0 0 2.4cqw;color:var(--b1)}.deck .dark h2{color:#fff}" +
+".deck .eb{font:600 1.3cqw 'IBM Plex Sans',Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--b2);margin-bottom:1.2cqw}.deck .dark .eb{color:#fff;opacity:.8}" +
+".deck .bar{position:absolute;left:0;top:0;bottom:0;width:1.2cqw;background:var(--b2)}.deck .ft{position:absolute;left:6cqw;right:6cqw;bottom:1.6cqw;display:flex;justify-content:space-between;font-size:1.1cqw;color:#7a8499}.deck .dark .ft{color:#fff;opacity:.7}" +
+".deck .grid2{display:grid;grid-template-columns:1fr 1fr;gap:2cqw}.deck .box{border:1px solid #d9dfea;border-radius:1cqw;padding:1.6cqw 2cqw}.deck .box b{display:block;font:600 3cqw 'IBM Plex Serif',Georgia,serif;color:var(--b1)}" +
+".deck .box.hl{border:.25cqw solid var(--b1)}.deck .huge{font:600 9cqw/1 'IBM Plex Serif',Georgia,serif;color:var(--b2);margin:1cqw 0}.deck .dark .huge{color:#fff}" +
+".deck table{width:100%;border-collapse:collapse;font-size:1.45cqw}.deck th,.deck td{padding:.7cqw 1cqw;border-bottom:1px solid #e3e7ef;text-align:right}.deck th:first-child,.deck td:first-child{text-align:left}.deck th{font-size:1.1cqw;letter-spacing:.05em;text-transform:uppercase;color:#6b7488}.deck .tot td{font-weight:600;border-top:.2cqw solid var(--b1)}.deck .good{color:#1b7f4b}.deck .bad{color:#b3261e}" +
+".deck svg{width:100%;height:auto;display:block}.deck ul{margin:0;padding-left:2.2cqw}.deck li{margin:.7cqw 0}.deck .logo{max-height:11cqw;max-width:22cqw;border-radius:1cqw}.deck .muted{color:#6b7488}.deck .dark .muted{color:#fff;opacity:.75}" +
+".deck .dark .box{border-color:rgba(255,255,255,.4)}.deck .dark .box b{color:#fff}.deck [contenteditable]:focus{outline:.2cqw solid var(--b2);outline-offset:.4cqw}" +
+".deck .opt{position:relative;background:#fff;color:#1c2430;border:1px solid #d9dfea;border-radius:1cqw;padding:1.4cqw 1.8cqw}.deck .opt.best{border:.25cqw solid var(--b1)}.deck .opt .badge{position:absolute;top:-1.1cqw;right:1.4cqw;background:var(--b1);color:#fff;font:600 1.05cqw 'IBM Plex Sans',Arial,sans-serif;border-radius:9cqw;padding:.3cqw 1cqw}" +
+".deck .opt h3{font:600 1.9cqw 'IBM Plex Serif',Georgia,serif;margin:0;color:var(--b1)}.deck .opt .big{font:600 2.8cqw 'IBM Plex Serif',Georgia,serif;color:var(--b1);margin:.2cqw 0 .6cqw}.deck .opt .big small{font:400 1.2cqw 'IBM Plex Sans',Arial,sans-serif;color:#6b7488}" +
+".deck .opt .sub{font-size:1.15cqw;color:#6b7488}.deck .opt table{font-size:1.25cqw}.deck .opt td{padding:.38cqw .4cqw}.deck .opt td small{font-size:1cqw;color:#6b7488}.deck .chartbox{width:78%;margin:0 auto}";
+SLIDE_CSS += ".deck .wm{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;z-index:3}.deck .wm img{width:42cqw;opacity:.08}";
+/* Marca d'água com o logo 3M CONT no relatório (em todas as páginas do PDF) e nos slides claros */
+/* O logo tem fundo azul-marinho: para a marca d'água, o fundo vira transparente e o desenho vira uma silhueta na cor da marca */
+var WM_SRC = '';
+(function(){
+  var im = new Image();
+  im.onload = function(){
+    try {
+      var cv = document.createElement('canvas'); cv.width = im.width; cv.height = im.height;
+      var x = cv.getContext('2d'); x.drawImage(im, 0, 0);
+      var d = x.getImageData(0, 0, cv.width, cv.height), p = d.data;
+      for (var i = 0; i < p.length; i += 4) {
+        /* só as partes brancas do logo (3M, seta e CONT) viram marca d'água; fundo azul e bloco vermelho somem */
+        var mn = Math.min(p[i], p[i + 1], p[i + 2]);
+        var a = Math.max(0, Math.min(1, (mn - 110) / 110));
+        p[i] = 1; p[i + 1] = 36; p[i + 2] = 64; p[i + 3] = Math.round(255 * a);
+      }
+      x.putImageData(d, 0, 0); WM_SRC = cv.toDataURL('image/png');
+    } catch (e) { WM_SRC = ''; }
+  };
+  im.src = DEFAULT_LOGO;
+})();
+function wmHTML(b){ return WM_SRC ? '<div class="wm" aria-hidden="true"><img src="' + WM_SRC + '" alt=""></div>' : ''; }
+function brandVars(b){ return '--b1:' + hex(b.cor1, '#012440') + ';--b2:' + hex(b.cor2, '#D61534'); }
+function logoHTML(b){ return (b.logo && b.logo.indexOf('data:image/') === 0) ? '<img class="logo" src="' + b.logo + '" alt="' + esc(b.nome) + '">' : '<span class="logo-txt">' + esc(b.nome) + '</span>'; }
+function hoje(){ return new Date().toLocaleDateString('pt-BR'); }
+var COLDOC = null;
+function docColors(b){ return { pf: '#8A94A8', pj: hex(b.cor1, '#012440'), grid: '#e3e7ef', text: '#5b6579', acc: hex(b.cor2, '#D61534') }; }
+function reportHTML(c){
+  var inp = c.inp, sim = c.sim, pf = sim.pf, pj = sim.pj, b = c.brand, h = headline(c), pr = premissas(c);
+  var ganha = sim.ganhoMes >= 1;
+  var nome = inp.nome || 'Cliente';
+  var difTrib = sim.difTributosMes;
+  var ns = 0;
+  function sec(t){ ns++; return '<h2><span class="n">' + ns + '</span>' + t + '</h2>'; }
+  var o = wmHTML(b) + '<div class="brandbar">' + logoHTML(b) + '<div class="site">' + esc(b.site) + (b.site && b.contato ? '<br>' : '') + esc(b.contato) + '</div></div>';
+  o += '<p class="kick">Planejamento tributário personalizado</p><h1 contenteditable="true">Pessoa física × CNPJ: quanto você pode economizar</h1>';
+  o += '<div class="meta">Cliente: <b>' + esc(nome) + '</b> · ' + esc(inp.rotulo) + ' · ' + hoje() + ' · cenário de ' + (inp.ano === 'custom' ? 'alíquota personalizada' : inp.ano) + '</div>';
+  o += ganha
+    ? '<div class="band"><div><span>Economia por ano com CNPJ</span><b>' + fmt(sim.ganhoAno) + '</b></div><div><span>Economia por mês</span><b>' + fmt(sim.ganhoMes) + '</b></div><div><span>Peso dos tributos</span><b>' + pct(pf.tributos / pf.fat, 1) + ' → ' + pct(pj.tributos / pj.fat, 1) + '</b></div></div>'
+    : '<div class="band neutro"><div><span>Opção mais econômica hoje</span><b>Pessoa física</b></div><div><span>Economia por mês</span><b>' + fmt(Math.abs(sim.ganhoMes)) + '</b></div><div><span>O CNPJ compensa a partir de</span><b>' + (c.pv && !c.pv.sempre ? fmt0(c.pv.valor) + '/mês' : 'acima de R$ 120 mil') + '</b></div></div>';
+  o += sec('O que este relatório responde') + '<p contenteditable="true">Este relatório compara a renda líquida mensal, depois de impostos, contribuições e custos, em duas formas de trabalhar: como pessoa física, recolhendo o carnê-leão (o imposto de renda mensal de quem trabalha por conta própria), e com CNPJ no Simples Nacional.</p>';
+  o += '<p contenteditable="true">Os cálculos usam as informações abaixo e a legislação vigente para o cenário escolhido, já com o IBS e a CBS da reforma tributária. Os valores são mensais e consideram faturamento e despesas estáveis ao longo do ano.</p>';
+  o += '<table class="dados"><tbody><tr><td>Faturamento mensal</td><td>' + fmt(inp.fat) + '</td></tr><tr><td>Despesas do negócio por mês</td><td>' + fmt(inp.desp) + '</td></tr><tr><td>Redução do IBS/CBS considerada</td><td>' + pct(inp.reducao, 0) + '</td></tr><tr><td>Pró-labore considerado no CNPJ</td><td>' + fmt(pj.pl) + '</td></tr><tr><td>Contabilidade por mês</td><td>' + fmt(pj.contabHon) + '</td></tr><tr><td>Taxas da empresa por mês</td><td>' + fmt(pj.taxasMes) + '</td></tr></tbody></table>';
+  o += sec('Resultado') + '<p contenteditable="true"><b>' + esc(h.t) + '</b></p><div class="kpi"><div' + (ganha ? '' : ' class="best"') + '><b>' + fmt(pf.liquido) + '</b>renda líquida por mês como pessoa física</div><div' + (ganha ? ' class="best"' : '') + '><b>' + fmt(pj.liquido) + '</b>renda líquida por mês no Simples Nacional</div><div><b class="good">' + fmt(Math.abs(sim.ganhoMes)) + '</b>de economia por mês' + (ganha ? ' com CNPJ' : ' como pessoa física') + ' (' + fmt(Math.abs(sim.ganhoAno)) + ' por ano)</div></div>';
+  o += '<p contenteditable="true">' + esc(h.s) + (ganha ? ' Como pessoa física, ' + pct(pf.tributos / pf.fat) + ' do que você fatura vai para impostos e contribuições. Com o CNPJ, esse peso cai para ' + pct(pj.tributos / pj.fat) + '. Contabilidade e taxas da empresa já estão descontadas.' : '') + '</p>';
+  o += sec('Como fica na pessoa física') + '<p contenteditable="true">Carnê-leão e INSS de autônomo. IBS/CBS de ' + pct(pf.rate, 2) + ' efetivos.</p><table class="dem"><thead><tr><th>Por mês</th><th>Valor</th></tr></thead><tbody>' + linhasTR(linhasPF(c), pf.liquido) + '</tbody></table>';
+  o += sec('Como fica com CNPJ no Simples Nacional') + '<p contenteditable="true">Enquadramento: Anexo ' + pj.anexo + ', alíquota efetiva de ' + pct(pj.aliqEfetiva, 2) + (inp.fatorR ? ' (fator R de ' + pct(pj.fatorR, 1) + ')' : '') + '. O DAS já inclui IBS/CBS e ISS. A renda líquida já conta os lucros distribuídos ao sócio.</p><table class="dem"><thead><tr><th>Por mês</th><th>Valor</th></tr></thead><tbody>' + linhasTR(linhasPJ(c, true), pj.liquido) + '</tbody></table>';
+  o += sec('Comparativo de tributos (por mês)') + '<p><b>Em tributos, o CNPJ paga ' + fmt(Math.abs(difTrib)) + (difTrib >= 0 ? ' a menos' : ' a mais') + ' por mês (' + fmt(Math.abs(difTrib) * 12) + ' por ano).</b></p>';
+  o += '<table><thead><tr><th>Tributo</th><th>Pessoa física</th><th>Simples (CNPJ)</th><th>No CNPJ paga</th></tr></thead><tbody>' + tableRows(c) + '</tbody></table>';
+  if (ganha) o += '<div class="chartblk">' + sec('A partir de quanto o CNPJ compensa') + '<p contenteditable="true">' + esc(pontoTxt(c)) + '</p>' + chartSVG(c, docColors(b)) + '</div>';
+  o += '<div class="sign">' + (b.responsavel ? '<b contenteditable="true">' + esc(b.responsavel) + '</b><br>' : '') + '<span contenteditable="true">' + esc(b.cargo || '') + '</span>' + (b.logo ? '' : '<br><b>' + esc(b.nome) + '</b>') + (b.site || b.contato ? '<br>' + esc(b.site) + (b.site && b.contato ? ' · ' : '') + esc(b.contato) : '') + (b.frase ? '<br><i contenteditable="true">' + esc(b.frase) + '</i>' : '') + '</div>';
+  return o;
+}
+function slidesHTML(c){
+  var inp = c.inp, sim = c.sim, pf = sim.pf, pj = sim.pj, b = c.brand, h = headline(c), ganha = sim.ganhoMes >= 1;
+  var nome = inp.nome || 'Cliente', n = 0, TOTAL = ganha ? 8 : 7;
+  function sl(cls, body){ n++; return '<section class="slide"><div class="sl ' + cls + '">' + (cls.indexOf('dark') < 0 ? wmHTML(b) : '') + (cls.indexOf('dark') < 0 ? '<div class="bar"></div>' : '') + body + '<div class="ft"><span>' + (b.logo ? '' : esc(b.nome)) + '</span><span>' + n + '/' + TOTAL + '</span></div></div></section>'; }
+  var s = '';
+  s += sl('dark', '<div>' + logoHTML(b) + '</div><div style="margin-top:auto;margin-bottom:auto"><div class="eb">Planejamento tributário</div><h2 contenteditable="true" style="font-size:6cqw">Pessoa física × CNPJ</h2><p class="muted" contenteditable="true">' + esc(nome) + ' · ' + esc(inp.rotulo) + ' · ' + hoje() + '</p></div>');
+  s += sl('', '<div class="eb">Ponto de partida</div><h2 contenteditable="true">De onde partimos</h2><p class="muted" contenteditable="true">Comparamos duas formas de trabalhar com estes mesmos números: pessoa física, recolhendo o carnê-leão, e CNPJ no Simples Nacional. A pergunta é uma só: qual gera mais economia no fim do mês, depois de impostos, contribuições e custos?</p><div class="grid2" style="margin-top:2cqw"><div class="box"><b>' + fmt0(inp.fat) + '</b>faturamento por mês</div><div class="box"><b>' + fmt0(inp.desp) + '</b>despesas do trabalho por mês</div><div class="box"><b>' + pct(inp.reducao, 0) + '</b>redução do IBS/CBS considerada</div><div class="box"><b>' + (inp.ano === 'custom' ? 'personalizado' : inp.ano) + '</b>cenário tributário</div></div>');
+  s += sl(ganha ? 'dark' : '', '<div class="eb">Resultado</div><h2 contenteditable="true">' + (ganha ? 'Com o CNPJ, a economia é garantida todo mês' : 'Neste cenário, a pessoa física é a opção mais econômica') + '</h2><div class="huge">' + fmt(Math.abs(sim.ganhoMes)) + '</div><p class="muted">' + (ganha ? 'de economia por mês com CNPJ no Simples Nacional' : 'de economia por mês como pessoa física') + '</p><div class="grid2" style="margin-top:2cqw"><div class="box"><b>' + fmt0(Math.abs(sim.ganhoAno)) + '</b>de economia por ano</div><div class="box"><b>' + pct(pf.tributos / pf.fat, 1) + ' → ' + pct(pj.tributos / pj.fat, 1) + '</b>peso dos tributos (PF → CNPJ)</div></div>' + (ganha && inp.abertura > 0 && sim.paybackMeses != null ? '<p class="muted" style="margin-top:1.6cqw">O custo de abertura (' + fmt0(inp.abertura) + ') se paga em ' + meses(sim.paybackMeses) + '.</p>' : ''));
+  /* Lado a lado: mesmo demonstrativo da simulação na tela (faturamento, despesas, tributos, contabilidade, taxas e líquido) */
+  var badge = '<span class="badge">mais econômico</span>';
+  var optPF = '<div class="opt' + (ganha ? '' : ' best') + '">' + (ganha ? '' : badge) + '<h3>Pessoa física</h3><div class="sub">carnê-leão + INSS autônomo</div><div class="big">' + fmt(pf.liquido) + ' <small>/mês</small></div><table><tbody>' + linhasTR(linhasPF(c), pf.liquido) + '</tbody></table></div>';
+  var optPJ = '<div class="opt' + (ganha ? ' best' : '') + '">' + (ganha ? badge : '') + '<h3>Simples Nacional</h3><div class="sub">' + esc(anexoTxt(pj)) + (inp.fatorR ? ' · fator R ' + pct(pj.fatorR, 1) : '') + '</div><div class="big">' + fmt(pj.liquido) + ' <small>/mês</small></div><table><tbody>' + linhasTR(linhasPJ(c, true), pj.liquido) + '</tbody></table></div>';
+  s += sl('', '<div class="eb">Lado a lado</div><h2 contenteditable="true" style="margin-bottom:1.8cqw">Renda líquida mensal em cada opção</h2><div class="grid2">' + optPF + optPJ + '</div>');
+  s += sl('', '<div class="eb">Tributo por tributo</div><h2 contenteditable="true">O que muda em cada tributo</h2><table><thead><tr><th>Tributo (por mês)</th><th>Pessoa física</th><th>Simples (CNPJ)</th><th>No CNPJ paga</th></tr></thead><tbody>' + tableRows(c).replace(/<small>[^<]*<\/small>/g, '') + '</tbody></table><p class="muted" style="margin-top:1.4cqw">Fora dos tributos, o CNPJ custa ' + fmt(pj.contabHon) + ' de contabilidade e ' + fmt(pj.taxasMes) + ' de taxas da empresa por mês, já descontados da renda líquida.</p>');
+  if (ganha) s += sl('', '<div class="eb">Ponto de virada</div><h2 contenteditable="true" style="margin-bottom:1cqw">A partir de quanto o CNPJ compensa</h2><div class="chartbox">' + chartSVG(c, docColors(b)) + '</div><p class="muted" style="margin-top:.6cqw" contenteditable="true">' + esc(pontoTxt(c)) + '</p>');
+  s += sl('', '<div class="eb">Atenção</div><h2 contenteditable="true">O que considerar antes de decidir</h2><ul contenteditable="true"><li>Os valores são estimativas com as regras de ' + (inp.ano === 'custom' ? 'alíquota personalizada' : inp.ano) + ' e dependem do enquadramento correto da atividade.</li><li>O cálculo considera lucros distribuídos isentos, com escrituração contábil regular.</li><li>Se o faturamento mudar, o resultado muda: vale refazer a simulação todo ano.</li><li>Funcionários, parcelamentos e outras particularidades não estão incluídos.</li></ul>');
+  var dif = String(b.diferenciais || '').split('\n').filter(function(x){ return x.trim(); }).slice(0, 5);
+  s += sl('dark', '<div>' + logoHTML(b) + '</div><div style="margin-top:auto;margin-bottom:auto"><div class="eb">Próximos passos</div><h2 contenteditable="true">Vamos tirar isso do papel?</h2><ul contenteditable="true">' + dif.map(function(x){ return '<li>' + esc(x) + '</li>'; }).join('') + '</ul><p class="muted" style="margin-top:1.6cqw">' + [b.responsavel, b.cargo].filter(Boolean).map(esc).join(' · ') + '<br>' + esc(b.site) + (b.site && b.contato ? ' · ' : '') + esc(b.contato) + '</p></div>');
+  return s;
+}
+var BASE_PAGE_CSS = "html,body{margin:0}body{background:#e9edf3;font-family:'IBM Plex Sans',Arial,sans-serif}.tb{position:sticky;top:0;z-index:5;display:flex;gap:8px;align-items:center;padding:10px 16px;background:#14213d;color:#fff;font-size:14px}.tb button{border:0;border-radius:8px;padding:8px 14px;background:#fff;color:#14213d;font-weight:600;cursor:pointer;font:inherit}.tb .sp{flex:1}";
+function standaloneReport(c, inner){
+  var css = DOC_CSS + BASE_PAGE_CSS + '.pg{padding:20px 12px}@page{size:A4;margin:14mm}@media print{.doc .wm{position:fixed}body{background:#fff}.tb{display:none}.pg{padding:0}.doc{max-width:none;padding:0;border-radius:0}.doc h2,.doc table,.doc .kpi,.doc .chartblk{break-inside:avoid}}';
+  return '<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><title>Planejamento tributário - ' + esc(c.inp.nome) + '</title><meta name="viewport" content="width=device-width,initial-scale=1"><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Serif:wght@600&display=swap" rel="stylesheet"><style>' + css + '</style></head><body><div class="tb"><span>Relatório pronto. Clique nos textos para editar.</span><span class="sp"></span><button onclick="window.print()">Imprimir / salvar em PDF</button></div><div class="pg"><div class="doc" style="' + brandVars(c.brand) + '">' + inner + '</div></div></body></html>';
+}
+function standaloneSlides(c, inner){
+  var css = SLIDE_CSS + BASE_PAGE_CSS + 'body{background:#0e1420}.stage{max-width:1100px;margin:16px auto;padding:0 12px}.deck{box-shadow:0 8px 30px rgba(0,0,0,.4)}@page{size:297mm 167mm;margin:0}@media print{body{background:#fff}.tb{display:none}.stage{max-width:none;margin:0;padding:0}.deck{display:block;overflow:visible;box-shadow:none;border-radius:0}.deck .slide{width:297mm;height:167mm;page-break-after:always;break-after:page}}';
+  var js = "var d=document.getElementById('deck');function go(k){d.scrollBy({left:k*d.clientWidth,behavior:'smooth'})}document.addEventListener('keydown',function(e){if(e.key==='ArrowRight'||e.key==='PageDown')go(1);if(e.key==='ArrowLeft'||e.key==='PageUp')go(-1)});";
+  return '<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><title>Apresentação - ' + esc(c.inp.nome) + '</title><meta name="viewport" content="width=device-width,initial-scale=1"><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Serif:wght@600&display=swap" rel="stylesheet"><style>' + css + '</style></head><body><div class="tb"><button onclick="go(-1)">Anterior</button><button onclick="go(1)">Próximo</button><span class="sp"></span><button onclick="window.print()">Imprimir / salvar em PDF</button></div><div class="stage"><div class="deck" id="deck" style="' + brandVars(c.brand) + '">' + inner + '</div></div><script>' + js + '<\/script></body></html>';
+}
+async function baixar(nome, html){
+  try {
+    var dl = (window.claude && window.claude.use) ? await window.claude.use('downloads') : null;
+    if (dl) { await dl.save({ filename: nome, data: html }); toast('Arquivo salvo'); return; }
+  } catch (e) { if (e && e.code === 'declined') return; }
+  try { var bl = new Blob([html], { type: 'text/html' }); var a = document.createElement('a'); a.href = URL.createObjectURL(bl); a.download = nome; document.body.appendChild(a); a.click(); a.remove(); toast('Arquivo gerado'); }
+  catch (e2) { toast('Não foi possível baixar neste ambiente. Use Copiar texto.'); }
+}
+function slug(s){ return String(s || 'cliente').normalize('NFD').replace(/[^\w\s-]/g, '').trim().replace(/\s+/g, '-').toLowerCase() || 'cliente'; }
+function closeOv(){ $('ovHost').innerHTML = ''; document.removeEventListener('keydown', deckKeys); }
+function deckKeys(e){ var d = $('deckApp'); if (!d) return; if (e.key === 'ArrowRight') d.scrollBy({ left: d.clientWidth, behavior: 'smooth' }); if (e.key === 'ArrowLeft') d.scrollBy({ left: -d.clientWidth, behavior: 'smooth' }); if (e.key === 'Escape') closeOv(); }
+function openReport(){
+  if (!CTX) return;
+  var c = CTX;
+  $('ovHost').innerHTML = '<div class="ov" role="dialog" aria-label="Relatório para o cliente"><div class="panel"><div class="tools"><strong>Relatório para o cliente</strong><span class="sp"></span><button class="btn sm" id="rCopy" type="button">Copiar texto</button><button class="btn sm" id="rReset" type="button">Voltar aos textos automáticos</button><button class="btn pri sm" id="rDown" type="button">Baixar relatório</button><button class="btn sm" id="rClose" type="button">Fechar</button></div><p class="hint" style="margin:0 0 10px">Clique em qualquer texto para editar. O arquivo baixado abre em qualquer navegador e tem o botão para salvar em PDF.</p><div class="doc" id="docApp" style="' + brandVars(c.brand) + '">' + reportHTML(c) + '</div></div></div>';
+  $('rClose').onclick = closeOv;
+  $('rReset').onclick = function(){ $('docApp').innerHTML = reportHTML(CTX || c); };
+  $('rDown').onclick = function(){ baixar('planejamento-pf-cnpj-' + slug(c.inp.nome) + '.html', standaloneReport(c, $('docApp').innerHTML)); };
+  $('rCopy').onclick = function(){ try { navigator.clipboard.writeText($('docApp').innerText).then(function(){ toast('Texto copiado'); }, function(){ toast('Não foi possível copiar'); }); } catch (e) { toast('Não foi possível copiar'); } };
+}
+function openSlides(){
+  if (!CTX) return;
+  var c = CTX;
+  $('ovHost').innerHTML = '<div class="ov" role="dialog" aria-label="Apresentação para o cliente"><div class="panel"><div class="tools"><strong>Apresentação</strong><span class="sp"></span><button class="btn sm" id="sPrev" type="button">Anterior</button><button class="btn sm" id="sNext" type="button">Próximo</button><button class="btn pri sm" id="sDown" type="button">Baixar slides</button><button class="btn sm" id="sClose" type="button">Fechar</button></div><p class="rot">Dica: gire o celular na horizontal para ver os slides maiores. Deslize para o lado para passar.</p><p class="hint" style="margin:0 0 10px">Use as setas do teclado, os botões ou deslize para o lado. Toque nos textos para editar. O arquivo baixado abre em tela cheia e salva em PDF.</p><div class="deck" id="deckApp" style="' + brandVars(c.brand) + '">' + slidesHTML(c) + '</div></div></div>';
+  var d = $('deckApp');
+  $('sClose').onclick = closeOv;
+  $('sPrev').onclick = function(){ d.scrollBy({ left: -d.clientWidth, behavior: 'smooth' }); };
+  $('sNext').onclick = function(){ d.scrollBy({ left: d.clientWidth, behavior: 'smooth' }); };
+  $('sDown').onclick = function(){ baixar('apresentacao-pf-cnpj-' + slug(c.inp.nome) + '.html', standaloneSlides(c, d.innerHTML)); };
+  document.addEventListener('keydown', deckKeys);
+}
+
+/* ---------- Marca do escritório ---------- */
+function openIntro(){
+  var b = brand;
+  $('ovHost').innerHTML = '<div class="ov" role="dialog" aria-label="Como funciona"><div class="panel intro" style="max-width:760px">' +
+  '<div style="display:flex;align-items:center;gap:14px">' + (b.logo ? '<img src="' + b.logo + '" alt="' + esc(b.nome) + '" style="height:64px;width:auto;border-radius:8px">' : '') + '<div>' + (b.logo ? '' : '<p class="eyebrow" style="margin:0">' + esc(b.nome) + '</p>') + '<h2>Simulador PF × CNPJ</h2></div></div>' +
+  '<p class="lead">Mostre ao cliente, em minutos, se compensa continuar como pessoa física ou abrir um CNPJ no Simples Nacional, com as regras de 2026 e 2027 já incluindo o IBS e a CBS da reforma tributária.</p>' +
+  '<div class="steps">' +
+  '<div class="step"><b><i>1</i>Preencha o cliente</b><p>Nome, profissão (o simulador sugere o Anexo do Simples e a redução do IBS/CBS), faturamento e despesas por mês.</p></div>' +
+  '<div class="step"><b><i>2</i>Escolha o cenário</b><p>Ano 2026 ou 2027, pró-labore, dependentes, INSS e custos da contabilidade. Tudo recalcula na hora.</p></div>' +
+  '<div class="step"><b><i>3</i>Leia o resultado</b><p>A renda líquida e a economia de cada opção, tributo por tributo, e o ponto de virada: a partir de qual faturamento o CNPJ compensa.</p></div>' +
+  '<div class="step"><b><i>4</i>Entregue ao cliente</b><p>Gere o relatório editável (salva em PDF) e a apresentação com a marca 3M CONT. Salve o cliente para voltar depois.</p></div></div>' +
+  '<p class="eyebrow" style="margin-top:12px">Antes de usar</p><ul class="introlist"><li>Redução de 30% ou 60% do IBS/CBS é sugestão por profissão: confirme o enquadramento do serviço (NBS).</li><li>Não entram funcionários, Simples híbrido nem o IRPF mínimo. As premissas aparecem no fim de cada simulação.</li></ul>' +
+  '<div class="acts" style="margin-top:14px"><button class="btn pri" id="iGo" type="button">Começar</button></div></div></div>';
+  $('iGo').onclick = function(){ closeOv(); lsSet('sim_pfpj_intro_v1', 1); };
+}
+function openMarca(){
+  var b = brand;
+  $('ovHost').innerHTML = '<div class="ov" role="dialog" aria-label="Marca do escritório"><div class="panel" style="max-width:560px"><div class="tools"><strong>Marca do escritório</strong><span class="sp"></span><button class="btn sm" id="mClose" type="button">Cancelar</button><button class="btn pri sm" id="mSave" type="button">Salvar marca</button></div>' +
+  '<p class="hint" style="margin:0 0 6px">Aparece no relatório em PDF e nos slides que você entrega ao cliente.</p>' +
+  '<label for="m_nome">Nome do escritório</label><input type="text" id="m_nome" value="' + esc(b.nome) + '">' +
+  '<label for="m_logo">Logo do escritório <small>(substitua pelo seu: PNG, JPG ou SVG)</small></label><div style="border:2px dashed var(--line);border-radius:10px;padding:10px"><input type="file" id="m_logo" accept="image/*"><div id="m_prev"></div><div class="acts"><button class="btn sm" id="m_def" type="button">Voltar ao logo 3M CONT</button><button class="btn sm" id="m_rm" type="button">Sem logo (usar só o nome)</button></div></div>' +
+  '<div class="colors"><div style="flex:1"><label for="m_c1">Cor principal</label><input type="color" id="m_c1" value="' + hex(b.cor1, '#012440') + '" style="width:100%"></div><div style="flex:1"><label for="m_c2">Cor de destaque</label><input type="color" id="m_c2" value="' + hex(b.cor2, '#D61534') + '" style="width:100%"></div></div>' +
+  '<label for="m_site">Site ou Instagram</label><input type="text" id="m_site" value="' + esc(b.site) + '">' +
+  '<label for="m_contato">Contato <small>(WhatsApp, e-mail)</small></label><input type="text" id="m_contato" value="' + esc(b.contato) + '">' +
+  '<div class="row2"><div><label for="m_resp">Responsável</label><input type="text" id="m_resp" value="' + esc(b.responsavel) + '"></div><div><label for="m_cargo">Cargo e CRC</label><input type="text" id="m_cargo" value="' + esc(b.cargo) + '"></div></div>' +
+  '<label for="m_frase">Frase de assinatura</label><input type="text" id="m_frase" value="' + esc(b.frase) + '">' +
+  '<label for="m_dif">Diferenciais <small>(um por linha, até 5, aparecem no último slide)</small></label><textarea id="m_dif" rows="4">' + esc(b.diferenciais) + '</textarea></div></div>';
+  var logo = b.logo;
+  function prev(){ $('m_prev').innerHTML = logo ? '<img class="logoPrev" alt="Prévia da logo" src="' + logo + '">' : ''; }
+  prev();
+  $('m_logo').onchange = function(e){ var f = e.target.files && e.target.files[0]; if (!f) return; var fr = new FileReader(); fr.onload = function(){ var im = new Image(); im.onload = function(){ var sc = Math.min(1, 360 / (im.width || 360)); var cv = document.createElement('canvas'); cv.width = Math.max(1, Math.round((im.width || 360) * sc)); cv.height = Math.max(1, Math.round((im.height || 120) * sc)); cv.getContext('2d').drawImage(im, 0, 0, cv.width, cv.height); logo = cv.toDataURL('image/png'); prev(); }; im.onerror = function(){ toast('Não foi possível ler essa imagem'); }; im.src = fr.result; }; fr.readAsDataURL(f); };
+  $('m_rm').onclick = function(){ logo = ''; prev(); };
+  $('m_def').onclick = function(){ logo = DEFAULT_LOGO; prev(); };
+  $('mClose').onclick = closeOv;
+  $('mSave').onclick = function(){
+    brand = { nome: $('m_nome').value.trim() || MARCA_PADRAO.nome, site: $('m_site').value.trim(), contato: $('m_contato').value.trim(), responsavel: $('m_resp').value.trim(), cargo: $('m_cargo').value.trim(), frase: $('m_frase').value.trim(), diferenciais: $('m_dif').value, cor1: $('m_c1').value, cor2: $('m_c2').value, logo: logo };
+    var ok = lsSet('sim_pfpj_marca_v1', brand);
+    closeOv(); render(); toast(ok ? 'Marca salva neste navegador' : 'Marca aplicada (não foi possível guardar neste navegador)');
+  };
+}
+
+/* ---------- Clientes salvos ---------- */
+var clientes = lsGet('sim_pfpj_clientes_v1', []);
+function fillClientes(sel){
+  var o = '<option value="">Cliente novo (não salvo)</option>';
+  clientes.forEach(function(k){ o += '<option value="' + esc(k.id) + '"' + (k.id === sel ? ' selected' : '') + '>' + esc(k.nome) + '</option>'; });
+  $('clientes').innerHTML = o;
+}
+/* ---------- Seletor de listas para celular ---------- */
+function setupPickers(){
+  var mm = window.matchMedia ? function(q){ return window.matchMedia(q).matches; } : function(){ return false; };
+  if (!(mm('(pointer:coarse)') || mm('(max-width:640px)'))) return;
+  var sh = document.createElement('div'); sh.className = 'sheet hide';
+  sh.innerHTML = '<div class="sh-bg"></div><div class="sh-box" role="dialog" aria-modal="true"><div class="sh-hd"><b class="sh-t"></b><button type="button" class="sh-x" aria-label="Fechar">×</button></div><div class="sh-list"></div></div>';
+  document.body.appendChild(sh);
+  var list = sh.querySelector('.sh-list'), cur = null;
+  function close(){ sh.classList.add('hide'); document.body.style.overflow = ''; cur = null; }
+  function opt(o, v){ return '<button type="button" class="sh-o' + (o.value === v ? ' on' : '') + '" data-v="' + esc(o.value) + '">' + esc(o.textContent) + '</button>'; }
+  function open(sel, title){
+    cur = sel; sh.querySelector('.sh-t').textContent = title;
+    var h = '', v = sel.value;
+    for (var i = 0; i < sel.children.length; i++) {
+      var ch = sel.children[i];
+      if (ch.tagName === 'OPTGROUP') { h += '<div class="sh-g">' + esc(ch.label) + '</div>'; for (var j = 0; j < ch.children.length; j++) h += opt(ch.children[j], v); }
+      else h += opt(ch, v);
+    }
+    list.innerHTML = h; sh.classList.remove('hide'); document.body.style.overflow = 'hidden';
+    var on = list.querySelector('.on'); if (on && on.scrollIntoView) on.scrollIntoView({ block: 'center' });
+  }
+  sh.querySelector('.sh-bg').onclick = close; sh.querySelector('.sh-x').onclick = close;
+  list.onclick = function(e){
+    var b = e.target; while (b && b !== list && !(b.getAttribute && b.getAttribute('data-v') !== null)) b = b.parentNode;
+    if (!b || b === list || !cur) return;
+    var s = cur; close(); s.value = b.getAttribute('data-v');
+    ['input', 'change'].forEach(function(t){ var ev; try { ev = new Event(t, { bubbles: true }); } catch (x) { ev = document.createEvent('Event'); ev.initEvent(t, true, true); } s.dispatchEvent(ev); });
+  };
+  Array.prototype.forEach.call(document.querySelectorAll('select'), function(sel){
+    if (sel.closest && sel.closest('.ov')) return;
+    var lab = sel.id ? document.querySelector('label[for="' + sel.id + '"]') : null;
+    var title = sel.getAttribute('aria-label') || (lab && lab.firstChild ? String(lab.firstChild.textContent).trim() : 'Escolha uma opção');
+    var w = document.createElement('div'); w.className = 'selwrap'; sel.parentNode.insertBefore(w, sel); w.appendChild(sel);
+    var hit = document.createElement('button'); hit.type = 'button'; hit.className = 'selhit'; hit.setAttribute('aria-label', title); w.appendChild(hit);
+    hit.onclick = function(){ open(sel, title); };
+  });
+}
+function init(){
+  var gs = {}; PROF.forEach(function(p){ (gs[p.g] = gs[p.g] || []).push(p); });
+  $('i_prof').innerHTML = Object.keys(gs).map(function(g){ return '<optgroup label="' + esc(g) + '">' + gs[g].map(function(p){ return '<option value="' + p.id + '">' + esc(p.n) + '</option>'; }).join('') + '</optgroup>'; }).join('');
+  DEFAULTS = collect(); DEFAULTS.i_prof = 'psico'; DEFAULTS.i_red = '0.6';
+  $('i_prof').value = 'psico'; $('i_red').value = '0.6';
+  document.getElementById('docStyle').textContent = DOC_CSS + SLIDE_CSS;
+  fillClientes('');
+  FIELDS.forEach(function(id){ var e = $(id); e.addEventListener('input', render); e.addEventListener('change', render); });
+  $('i_prof').addEventListener('change', function(){ var pr = profById($('i_prof').value); $('i_red').value = String(pr.red); if (pr.id !== 'custom') $('i_rotulo').value = pr.n.split(',')[0]; render(); });
+  $('i_ano').addEventListener('change', render);
+  $('clientes').addEventListener('change', function(){ var id = $('clientes').value; var k = clientes.filter(function(x){ return x.id === id; })[0]; if (k) { apply(k.form); } render(); });
+  $('bNovo').onclick = function(){ apply(DEFAULTS); $('i_nome').value = ''; $('i_nome').focus(); fillClientes(''); render(); };
+  $('bSalvar').onclick = function(){
+    var f = collect(); var nome = (f.i_nome || '').trim();
+    if (!nome) { toast('Escreva o nome do cliente para salvar'); $('i_nome').focus(); return; }
+    var cur = $('clientes').value, k = clientes.filter(function(x){ return x.id === cur; })[0];
+    if (k) { k.nome = nome; k.form = f; } else { k = { id: 'c' + Date.now(), nome: nome, form: f }; clientes.push(k); }
+    var ok = lsSet('sim_pfpj_clientes_v1', clientes); fillClientes(k.id); toast(ok ? 'Cliente salvo neste navegador' : 'Não foi possível guardar neste navegador');
+  };
+  $('bExcluir').onclick = function(){ var id = $('clientes').value; if (!id) { toast('Selecione um cliente salvo'); return; } clientes = clientes.filter(function(x){ return x.id !== id; }); lsSet('sim_pfpj_clientes_v1', clientes); fillClientes(''); toast('Cliente excluído'); };
+
+
+  try { setupPickers(); } catch (e) {}
+  $('bAjuda').onclick = openIntro;
+  $('stickGo').onclick = function(){ $('out').scrollIntoView({ behavior: 'smooth' }); };
+  render();
+  if (!lsGet('sim_pfpj_intro_v1', 0)) openIntro();
+}
+init(); window.__simOK = 1;
+})();
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
